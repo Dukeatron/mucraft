@@ -1,3 +1,12 @@
+/**
+ * Ordered schema migrations. Embedded as strings (not read from disk) so the
+ * server can apply them at runtime on Vercel, where only traced files exist.
+ * Append new entries; never edit an applied one.
+ */
+export const MIGRATIONS: { name: string; sql: string }[] = [
+  {
+    name: "0001_init.sql",
+    sql: `
 -- MuCraft schema (SPEC §10.2–10.3, Java-only per PRODUCT.md "Decisions since SPEC1").
 
 create table if not exists event_config (
@@ -104,3 +113,6 @@ returns boolean language sql as $$
     window_start = case when r.window_start < now() - make_interval(secs => p_window_secs) then now() else r.window_start end
   returning count <= p_limit
 $$;
+`,
+  },
+];

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Dimension } from "@/components/site/Dimension";
 import { TopBar } from "@/components/site/TopBar";
 import { TicketView } from "@/components/site/TicketView";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { ticketByToken } from "@/db/registry";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#08060F" };
 /** Confirmation (End). The token in the URL is the key; no phone or email is ever shown. */
 export default async function TicketPage({ params }: PageProps<"/ticket/[token]">) {
   const { token } = await params;
-  const t = await ticketByToken(getSql(), token);
+  const t = await ticketByToken(await db(), token);
   if (!t) notFound();
   const first = t.name.split(" ")[0];
   return (

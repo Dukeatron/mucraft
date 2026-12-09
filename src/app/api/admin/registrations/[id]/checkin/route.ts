@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { isAdmin } from "@/lib/server/admin";
 import { json, sameOrigin } from "@/lib/server/request";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { setCheckIn } from "@/db/registry";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -13,6 +13,6 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/admin/regis
   const { id } = await ctx.params;
   if (!UUID.test(id)) return json({ code: "NOT_FOUND" }, 404);
   const { on } = ((await req.json().catch(() => ({}))) ?? {}) as { on?: unknown };
-  const r = await setCheckIn(getSql(), id, on !== false);
+  const r = await setCheckIn(await db(), id, on !== false);
   return r ? json({ checkedInAt: r.checkedInAt }) : json({ code: "NOT_FOUND" }, 404);
 }

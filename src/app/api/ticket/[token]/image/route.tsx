@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { ImageResponse } from "next/og";
 import { siteConfig, formatInr } from "@/site.config";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { ticketByToken } from "@/db/registry";
 import { ogFonts, qrUri, spriteSize, spriteUri } from "@/lib/server/og";
 import type { SpriteName } from "@/generated/sprites";
@@ -40,7 +40,7 @@ function nameSize(name: string) {
 
 export async function GET(req: NextRequest, ctx: RouteContext<"/api/ticket/[token]/image">) {
   const { token } = await ctx.params;
-  const t = await ticketByToken(getSql(), token);
+  const t = await ticketByToken(await db(), token);
   if (!t || t.status !== "active") return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
   const num = String(t.ticket_number).padStart(2, "0");

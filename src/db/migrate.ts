@@ -1,29 +1,32 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Sql } from "postgres";
+import { MIGRATIONS } from "./migrations";
 
 /**
- * Applies src/db/migrations/*.sql in order, once each (tracked in _migrations),
- * then syncs the registration window from env into event_config.
+ * Applies MIGRATIONS in order, once each (tracked in _migrations), then syncs the
+ * registration window into event_config. Everything runs in one transaction under
+ * an advisory lock, so concurrent cold starts and the build step can't collide.
  */
 export async function migrate(sql: Sql, opts: { opensAt?: string; closesAt?: string } = {}) {
-  const dir = path.join(process.cwd(), "src/db/migrations");
-  await sql`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`;
-  const done = new Set((await sql<{ name: string }[]>`select name from _migrations`).map((r) => r.name));
-  const files = fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".sql"))
-    .sort();
-  const applied: string[] = [];
-  for (const f of files) {
-    if (done.has(f)) continue;
-    const body = fs.readFileSync(path.join(dir, f), "utf8");
-    await sql.begin(async (tx) => {
-      await tx.unsafe(body);
-      await tx`insert into _migrations (name) values (${f})`;
-    });
-    applied.push(f);
-  }
-  await sql`update event_config set opens_at = ${opts.opensAt || null}, closes_at = ${opts.closesAt || null} where id = 1`;
-  return applied;
+  return sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(4242)`;
+    await tx`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`;
+    const done = new Set((await tx<{ name: string }[]>`select name from _migrations`).map((r) => r.name));
+    const applied: string[] = [];
+    for (const m of MIGRATIONS) {
+      if (done.has(m.name)) continue;
+      await tx.unsafe(m.sql);
+      await tx`insert into _migrations (name) values (${m.name})`;
+      applied.push(m.name);
+    }
+    await tx`update event_config set opens_at = ${opts.opensAt || null}, closes_at = ${opts.closesAt || null} where id = 1`;
+    return applied;
+  });
+}
+
+/** True when the latest migration has been applied. */
+export async function schemaReady(sql: Sql): Promise<boolean> {
+  const [t] = await sql<{ ok: boolean }[]>`select to_regclass('public._migrations') is not null as ok`;
+  if (!t.ok) return false;
+  const [r] = await sql<{ ok: boolean }[]>`select exists (select 1 from _migrations where name = ${MIGRATIONS[MIGRATIONS.length - 1].name}) as ok`;
+  return r.ok;
 }

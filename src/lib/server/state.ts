@@ -1,7 +1,7 @@
 import "server-only";
 import { siteConfig, type PageState } from "@/site.config";
 import { capacityInfo } from "@/db/registry";
-import { getSql, hasDatabase } from "./db";
+import { db, dbErrorCode, hasDatabase } from "./db";
 
 export type ServerState = Exclude<PageState, "already_in">;
 
@@ -29,11 +29,18 @@ export async function getCapacity(): Promise<CapacitySnapshot> {
   let opensAt = toDate(siteConfig.opensAt);
   let closesAt = toDate(siteConfig.closesAt);
   if (hasDatabase()) {
-    const c = await capacityInfo(getSql());
-    capacity = c.capacity;
-    taken = c.taken;
-    opensAt = c.opensAt ?? opensAt;
-    closesAt = c.closesAt ?? closesAt;
+    try {
+      const c = await capacityInfo(await db());
+      capacity = c.capacity;
+      taken = c.taken;
+      opensAt = c.opensAt ?? opensAt;
+      closesAt = c.closesAt ?? closesAt;
+    } catch (e) {
+      // keep the landing page up; /api/health and the logs say what's wrong
+      console.error(`capacity read failed: ${dbErrorCode(e)}`);
+    }
+  } else if (process.env.NODE_ENV === "production") {
+    console.error("DATABASE_URL is not set: registrations cannot work. See /api/health.");
   }
   let state = deriveState(taken, capacity, opensAt, closesAt);
   const forced = siteConfig.forceState;

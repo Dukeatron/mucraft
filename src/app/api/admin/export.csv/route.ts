@@ -1,6 +1,6 @@
 import { isAdmin } from "@/lib/server/admin";
 import { json } from "@/lib/server/request";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { listRegistrations } from "@/db/registry";
 
 const cell = (v: unknown) => {
@@ -12,7 +12,7 @@ const cell = (v: unknown) => {
 
 export async function GET() {
   if (!(await isAdmin())) return json({ code: "UNAUTHORIZED" }, 401);
-  const rows = await listRegistrations(getSql());
+  const rows = await listRegistrations(await db());
   const cols = [
     "ticket_number",
     "code",

@@ -36,8 +36,10 @@ pnpm typecheck && pnpm lint
    `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `ADMIN_PASSWORD`,
    `SESSION_SECRET` (32+ random chars), `IP_HASH_SALT`, `ALLOWED_EMAIL_DOMAINS`, plus the event details
    (`NEXT_PUBLIC_EVENT_DATE`, `NEXT_PUBLIC_EVENT_VENUE`, `NEXT_PUBLIC_OPENS_AT`, `NEXT_PUBLIC_CLOSES_AT`, …).
-3. Push. `prebuild` builds the sprites and runs migrations (it also syncs the registration window into the DB).
-4. Smoke test: register with a test college email, save the ticket, scan the QR, check in from `/admin`, then cancel the test registration.
+3. Push. `prebuild` builds the sprites and runs migrations when `DATABASE_URL` is available at build time; otherwise the
+   server applies them on its first request.
+4. Open `https://<your-site>/api/health`. It must say `"registrationWorks": true` (it lists which env vars are missing).
+5. Smoke test: register with a test college email, save the ticket, scan the QR, check in from `/admin`, then cancel the test registration.
 
 Without Turnstile keys, production registration is refused (set `ALLOW_NO_TURNSTILE=1` only for a private test).
 

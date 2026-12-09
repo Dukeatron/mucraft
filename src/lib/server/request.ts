@@ -2,7 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { getSql } from "./db";
+import { db } from "./db";
 import { hitRateLimit } from "@/db/registry";
 
 export function clientIp(req: NextRequest): string {
@@ -33,7 +33,7 @@ export function sameOrigin(req: NextRequest): boolean {
 export async function rateLimit(req: NextRequest, rules: [string, number, number][]): Promise<NextResponse | null> {
   const ip = ipHash(req);
   for (const [bucket, limit, win] of rules) {
-    if (!(await hitRateLimit(getSql(), `${bucket}:${ip}`, limit, win))) {
+    if (!(await hitRateLimit(await db(), `${bucket}:${ip}`, limit, win))) {
       return NextResponse.json({ code: "RATE_LIMITED" }, { status: 429, headers: { "Retry-After": String(win) } });
     }
   }

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Dimension } from "@/components/site/Dimension";
 import { TopBar } from "@/components/site/TopBar";
 import { CheckIn } from "@/components/site/CheckIn";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { ticketByToken } from "@/db/registry";
 import { isAdmin } from "@/lib/server/admin";
 
@@ -15,7 +15,7 @@ const time = (d: Date) => d.toLocaleTimeString("en-IN", { hour: "2-digit", minut
 /** Where the ticket QR points (SPEC §6.6). Public: validity only. Admin: + check-in. */
 export default async function VerifyPage({ params }: PageProps<"/v/[token]">) {
   const { token } = await params;
-  const [t, admin] = await Promise.all([ticketByToken(getSql(), token), isAdmin()]);
+  const [t, admin] = await Promise.all([ticketByToken(await db(), token), isAdmin()]);
   const valid = t?.status === "active";
   return (
     <Dimension dim="end">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/server/admin";
-import { getSql } from "@/lib/server/db";
+import { db } from "@/lib/server/db";
 import { listRegistrations } from "@/db/registry";
 import { AdminDashboard, type Row } from "@/components/admin/AdminDashboard";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Admin · MuCraft", robots: { index: 
 
 export default async function AdminPage() {
   if (!(await isAdmin())) redirect("/admin/login");
-  const rows: Row[] = (await listRegistrations(getSql())).map((r) => ({
+  const rows: Row[] = (await listRegistrations(await db())).map((r) => ({
     id: r.id,
     num: r.ticket_number,
     code: r.code,

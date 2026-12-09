@@ -5,7 +5,7 @@ import { registrationSchema } from "@/lib/server/validation";
 import { toMobileE164 } from "@/lib/server/phone";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 import { clientIp, ipHash, json, rateLimit, sameOrigin } from "@/lib/server/request";
-import { getSql } from "@/lib/server/db";
+import { db, dbErrorCode } from "@/lib/server/db";
 import { duplicateField, newToken, registerPlayer } from "@/db/registry";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
 
     if (!(await verifyTurnstile(v.turnstileToken, clientIp(req)))) return json({ code: "BOT" }, 400);
 
-    const sql = getSql();
+    const sql = await db();
     const email = normalizeEmail(v.email);
     const e164 = (phone as { e164: string }).e164;
     const r = await registerPlayer(sql, {
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
         return json({ code: r.status }, 403);
     }
   } catch (e) {
-    console.error("register failed", e instanceof Error ? e.message : "unknown");
+    console.error(`register failed: ${dbErrorCode(e)}`, e instanceof Error ? e.message : "");
     return json({ code: "SERVER_ERROR" }, 500);
   }
 }
