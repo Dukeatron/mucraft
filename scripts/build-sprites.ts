@@ -39,10 +39,7 @@ function svg(def: SpriteDef, f: number): string {
   const w = def.frames[f][0].length;
   const h = def.frames[f].length;
   const rects = runs(def, f)
-    .map(
-      ([x, y, n, c]) =>
-        `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`,
-    )
+    .map(([x, y, n, c]) => `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges">${rects}</svg>`;
 }
@@ -79,8 +76,7 @@ async function main() {
     for (let f = 0; f < frames; f++) {
       const suffix = f === 0 ? "" : `-f${f}`;
       fs.writeFileSync(path.join(outDir, `${name}${suffix}.svg`), svg(def, f));
-      for (const k of [1, 4, 8])
-        await png(def, f, k, path.join(outDir, `${name}${suffix}@${k}x.png`));
+      for (const k of [1, 4, 8]) await png(def, f, k, path.join(outDir, `${name}${suffix}@${k}x.png`));
     }
     const w = def.frames[0][0].length;
     const h = def.frames[0].length;
@@ -90,8 +86,7 @@ async function main() {
       fps: def.fps,
       frameCount: frames,
       states: def.states ?? null,
-      frames:
-        def.inline === false ? null : def.frames.map((_, f) => runs(def, f)),
+      frames: def.inline === false ? null : def.frames.map((_, f) => runs(def, f)),
     };
   }
 
@@ -130,9 +125,7 @@ export const sprites = ${JSON.stringify(manifest)} as const satisfies Record<str
 export type SpriteName = ${names.map((n) => JSON.stringify(n)).join(" | ")};
 `,
   );
-  console.log(
-    `sprites: ${names.length} built → public/sprites, src/generated/sprites.ts`,
-  );
+  console.log(`sprites: ${names.length} built → public/sprites, src/generated/sprites.ts`);
 }
 
 main().catch((e) => {

@@ -13,18 +13,13 @@ export default function SpriteGallery() {
   const names = Object.keys(sprites) as SpriteName[];
   return (
     <main className="min-h-dvh bg-[#BFE6FF] p-4 text-[#1B1A24]">
-      <h1 className="mb-4 text-xl font-bold">
-        Sprite gallery — {names.length} sprites
-      </h1>
+      <h1 className="mb-4 text-xl font-bold">Sprite gallery — {names.length} sprites</h1>
       <div className="flex flex-col gap-6">
         {names.map((name) => {
           const m = sprites[name];
           const big = m.w > 40;
           return (
-            <section
-              key={name}
-              className="border-2 border-[#1B1A24] bg-white/60 p-3"
-            >
+            <section key={name} className="border-2 border-[#1B1A24] bg-white/60 p-3">
               <h2 className="mb-2 font-mono text-sm">
                 {name}{" "}
                 <span className="opacity-60">
