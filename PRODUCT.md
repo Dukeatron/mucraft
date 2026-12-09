@@ -62,3 +62,7 @@ These supersede the spec where they conflict (2026-12-09):
 4. One dimension per page: landing = Overworld (sky, grass, island), details form = Nether (red sky, netherrack, blackstone cards), confirmation ticket and lost-ticket lookup = End (violet-black sky, stars, end stone). The form is its own page, reached from "Claim your spot".
 5. Headings take their colour and shadow from the page theme; never ink text with a white offset shadow on a mid or dark background.
 6. Custom checkboxes: the sprite never intercepts pointer events, and the whole 44×44 target is a label for the input.
+7. Event: Sunday 13 December 2026, 10 AM, Speakeasy, CDS Corporate Tower. The prize is paid as an MU Reimbursement.
+8. 60 seats in total. The first 10 sign-ups are a hidden buffer: they keep tickets #1–#10 and don't move the public "x / 50" counter. Numbering restarts at #1 for the next 50. Internally `ticket_number` is the 1–60 serial; `displayTicketNumber()` maps it for tickets, and admin/CSV mark buffer rows.
+9. Terms are the organizers' MU-Craft Terms & Conditions and Guidelines (`mucraft-tc.docx`, version 2026-12-v2). There is no separate privacy page or link.
+10. Admin can wipe all registrations and rate limits (typed "RESET" confirmation).

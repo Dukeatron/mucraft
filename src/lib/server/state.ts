@@ -1,5 +1,5 @@
 import "server-only";
-import { siteConfig, type PageState } from "@/site.config";
+import { publicTaken, siteConfig, type PageState } from "@/site.config";
 import { capacityInfo } from "@/db/registry";
 import { db, dbErrorCode, hasDatabase } from "./db";
 
@@ -31,8 +31,9 @@ export async function getCapacity(): Promise<CapacitySnapshot> {
   if (hasDatabase()) {
     try {
       const c = await capacityInfo(await db());
-      capacity = c.capacity;
-      taken = c.taken;
+      // the DB holds all 60 seats; the public sees 50 (the first 10 are a hidden buffer)
+      capacity = Math.max(0, c.capacity - siteConfig.bufferSpots);
+      taken = publicTaken(c.taken);
       opensAt = c.opensAt ?? opensAt;
       closesAt = c.closesAt ?? closesAt;
     } catch (e) {

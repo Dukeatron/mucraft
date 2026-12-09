@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { siteConfig, allowedEmailDomains } from "@/site.config";
+import { siteConfig, allowedEmailDomains, displayTicketNumber } from "@/site.config";
 import { fieldErrors, normalizeEmail, normalizeName } from "@/lib/schema";
 import { registrationSchema } from "@/lib/server/validation";
 import { toMobileE164 } from "@/lib/server/phone";
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     });
     switch (r.status) {
       case "OK":
-        return json({ token: r.token, ticketNumber: r.ticketNumber }, 201);
+        return json({ token: r.token, ticketNumber: r.ticketNumber == null ? 0 : displayTicketNumber(r.ticketNumber) }, 201);
       case "DUPLICATE":
         return json({ code: "DUPLICATE", field: await duplicateField(sql, email) }, 409);
       case "FULL":

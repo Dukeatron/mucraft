@@ -12,7 +12,6 @@ export function Footer() {
       </div>
       <div className="links">
         <Link href="/terms">Terms</Link>
-        <Link href="/terms#privacy">Privacy</Link>
       </div>
       <p className="fine">Questions? Contact {siteConfig.contact}.</p>
       <p className="disc">{siteConfig.disclaimer}</p>

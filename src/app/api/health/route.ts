@@ -16,6 +16,7 @@ export async function GET() {
     IP_HASH_SALT: !!process.env.IP_HASH_SALT,
     TURNSTILE: turnstileEnabled() && !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
     NEXT_PUBLIC_SITE_URL: !!process.env.NEXT_PUBLIC_SITE_URL,
+    ALLOW_NO_TURNSTILE: process.env.ALLOW_NO_TURNSTILE === "1",
   };
   let database: string = "not configured";
   if (env.DATABASE_URL) {
@@ -35,7 +36,23 @@ export async function GET() {
     databaseEnvNames: databaseEnvNames(),
   };
   return json(
-    { ok: registrationWorks && env.SESSION_SECRET && env.ADMIN_PASSWORD, registrationWorks, database, env, deployment },
+    { ok: registrationWorks && env.SESSION_SECRET && env.ADMIN_PASSWORD, registrationWorks, database, todo: todo(env, database), env, deployment },
     registrationWorks ? 200 : 503,
   );
+}
+
+/** Plain-English next steps for whoever is deploying. */
+function todo(env: Record<string, boolean>, database: string): string[] {
+  const t: string[] = [];
+  if (!env.DATABASE_URL) t.push("Connect a Postgres database (Vercel → Storage → Neon) so DATABASE_URL is set.");
+  else if (database !== "ok") t.push(`Database problem: ${database}.`);
+  if (!env.TURNSTILE && !env.ALLOW_NO_TURNSTILE)
+    t.push("Sign-ups are refused as bots: set NEXT_PUBLIC_TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY, or ALLOW_NO_TURNSTILE=1 for testing.");
+  if (env.TURNSTILE && env.ALLOW_NO_TURNSTILE) t.push("Remove ALLOW_NO_TURNSTILE: Turnstile is configured.");
+  if (!env.ADMIN_PASSWORD) t.push("Set ADMIN_PASSWORD to use /admin.");
+  if (!env.SESSION_SECRET) t.push("Set SESSION_SECRET (16+ random characters) to use /admin.");
+  if (!env.IP_HASH_SALT) t.push("Set IP_HASH_SALT (random string).");
+  if (!env.NEXT_PUBLIC_SITE_URL) t.push("Set NEXT_PUBLIC_SITE_URL to the live https address (used in share links and QR codes).");
+  if (t.length) t.push("After changing env vars, redeploy: running deployments don't pick them up.");
+  return t;
 }

@@ -113,3 +113,10 @@ export async function hitRateLimit(sql: Sql, key: string, limit: number, windowS
   const [r] = await sql<{ ok: boolean }[]>`select hit_rate_limit(${key}, ${limit}, ${windowSecs}) as ok`;
   return r.ok;
 }
+
+/** Admin "reset": deletes every registration and rate-limit row. Schema and event window stay. */
+export async function wipeAll(sql: Sql) {
+  const [{ n }] = await sql<{ n: number }[]>`select count(*)::int as n from registrations`;
+  await sql`truncate registrations, rate_limits`;
+  return n;
+}

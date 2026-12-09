@@ -311,9 +311,11 @@ export function Landing({ initial }: { initial: CapacitySnapshot }) {
                 <Prize s={6} />
               </div>
               <p>
-                <b>In cash.</b> {siteConfig.prizeFormat}. Only {capacity} players get a shot.
+                <b>Cash prize.</b> {siteConfig.prizeFormat}. Only {capacity} players get a shot.
               </p>
-              <p>Paid by {siteConfig.prizePayout}.</p>
+              <p>
+                Paid as an <b>{siteConfig.prizePayout}</b> within 7 days of the event.
+              </p>
               <button className="link-btn" type="button" onClick={() => setTerms("prize")}>
                 Prize rules
               </button>

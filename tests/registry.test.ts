@@ -26,14 +26,14 @@ const player = (i: number, over: Partial<NewPlayer> = {}): NewPlayer => ({
 });
 
 describe("register_player (SPEC §10.2 / §15)", () => {
-  it("80 concurrent registrations → exactly 50 succeed with numbers 1–50, 30 get FULL", async () => {
+  it("80 concurrent registrations → exactly 60 succeed with numbers 1–60, 20 get FULL", async () => {
     const results = await Promise.all(Array.from({ length: 80 }, (_, i) => registerPlayer(db.sql, player(i))));
     const ok = results.filter((r) => r.status === "OK");
     const full = results.filter((r) => r.status === "FULL");
-    expect(ok).toHaveLength(50);
-    expect(full).toHaveLength(30);
-    expect(ok.map((r) => r.ticketNumber).sort((a, b) => a! - b!)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
-    expect((await capacityInfo(db.sql)).taken).toBe(50);
+    expect(ok).toHaveLength(60);
+    expect(full).toHaveLength(20);
+    expect(ok.map((r) => r.ticketNumber).sort((a, b) => a! - b!)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
+    expect((await capacityInfo(db.sql)).taken).toBe(60);
   });
 
   it("same email (any case/whitespace) or same phone → DUPLICATE", async () => {

@@ -33,3 +33,15 @@ describe("form rules (SPEC §6.3)", () => {
     expect(fieldErrors({ name: "Priya", countryCode: "+91", phone: "9876543210", email: "p@college.edu.in", acceptTerms: false }).acceptTerms).toBeDefined();
   });
 });
+
+describe("buffer numbering (first 10 hidden, next 50 restart at #1)", async () => {
+  const { displayTicketNumber, publicTaken, isBufferTicket, totalCapacity } = await import("../site.config");
+  it("numbers", () => {
+    expect(totalCapacity).toBe(60);
+    expect([1, 10, 11, 12, 60].map(displayTicketNumber)).toEqual([1, 10, 1, 2, 50]);
+    expect([10, 11].map(isBufferTicket)).toEqual([true, false]);
+  });
+  it("public counter ignores the buffer", () => {
+    expect([0, 9, 10, 11, 60].map(publicTaken)).toEqual([0, 0, 0, 1, 50]);
+  });
+});

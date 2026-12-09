@@ -2,10 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { Px } from "@/components/pixel/Px";
-import { TermsContent } from "./TermsContent";
+import { PrizeRules, TermsContent } from "./TermsContent";
 
-/** Bottom-sheet T&C (SPEC §6.3) with a sticky "I agree". Esc / scrim close; focus is trapped. */
-export function TermsSheet({ open, section, onClose, onAgree }: { open: boolean; section?: "prize" | "privacy"; onClose: () => void; onAgree?: () => void }) {
+/**
+ * Bottom-sheet T&C (SPEC §6.3) with a sticky "I agree". Esc / scrim close; focus is trapped.
+ * `section="prize"` shows only the prize rules.
+ */
+export function TermsSheet({ open, section, onClose, onAgree }: { open: boolean; section?: "prize"; onClose: () => void; onAgree?: () => void }) {
   const sheet = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const last = useRef<HTMLElement | null>(null);
@@ -15,9 +18,7 @@ export function TermsSheet({ open, section, onClose, onAgree }: { open: boolean;
     last.current = document.activeElement as HTMLElement | null;
     const t = setTimeout(() => {
       sheet.current?.focus();
-      const target = section === "prize" ? "#terms-10" : section === "privacy" ? "#privacy" : null;
-      if (target) body.current?.querySelector(target)?.scrollIntoView({ block: "start" });
-      else if (body.current) body.current.scrollTop = 0;
+      if (body.current) body.current.scrollTop = 0;
     }, 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -49,14 +50,14 @@ export function TermsSheet({ open, section, onClose, onAgree }: { open: boolean;
         <div className="grab" aria-hidden="true" />
         <header>
           <h2 className="h-display" id="sheet-t">
-            Terms &amp; Conditions
+            {section === "prize" ? "Prize rules" : <>Terms &amp; Conditions</>}
           </h2>
           <button className="x-btn" type="button" onClick={onClose} aria-label="Close">
             <Px name="icon-close" w={24} h={24} />
           </button>
         </header>
         <div className="body" ref={body}>
-          <TermsContent highlightPrize={section === "prize"} />
+          {section === "prize" ? <PrizeRules /> : <TermsContent />}
         </div>
         <footer>
           <button className="btn" type="button" onClick={onAgree ?? onClose}>

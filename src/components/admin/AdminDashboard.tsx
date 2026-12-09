@@ -3,10 +3,13 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { siteConfig } from "@/site.config";
 
 export interface Row {
   id: string;
   num: number;
+  /** One of the hidden first-10 buffer tickets. */
+  buffer: boolean;
   code: string;
   token: string;
   name: string;
@@ -29,6 +32,9 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
   const [q, setQ] = useState("");
   const [confirm, setConfirm] = useState<Row | null>(null);
   const [msg, setMsg] = useState("");
+  const [reset, setReset] = useState(false);
+  const [resetWord, setResetWord] = useState("");
+  const [resetting, setResetting] = useState(false);
   // re-sync after router.refresh() hands us fresh server rows
   const [prevInitial, setPrevInitial] = useState(initial);
   if (prevInitial !== initial) {
@@ -37,7 +43,7 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
   }
 
   const active = rows.filter((r) => r.status === "active");
-  const counts = { claimed: active.length, checked: active.filter((r) => r.checkedInAt).length, cancelled: rows.length - active.length };
+  const counts = { buffer: active.filter((r) => r.buffer).length, claimed: active.filter((r) => !r.buffer).length, checked: active.filter((r) => r.checkedInAt).length, cancelled: rows.length - active.length };
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return rows;
@@ -70,6 +76,18 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
       setMsg("Copy failed: your browser blocked clipboard access.");
     }
   }
+  async function wipe() {
+    setResetting(true);
+    const d = (await post("/api/admin/reset", { confirm: resetWord })) as { deleted: number } | null;
+    setResetting(false);
+    setReset(false);
+    setResetWord("");
+    if (d) {
+      setRows([]);
+      setMsg(`Reset done: ${d.deleted} registrations deleted. Numbering starts again at #1.`);
+      router.refresh();
+    } else setMsg("Reset failed. Nothing was deleted.");
+  }
   async function logout() {
     await post("/api/admin/logout");
     router.replace("/admin/login");
@@ -85,7 +103,10 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
       </header>
       <div className="admin-stats">
         <div>
-          <b>{counts.claimed}</b>/50 claimed
+          <b>{counts.claimed}</b>/{siteConfig.capacity} claimed
+        </div>
+        <div>
+          <b>{counts.buffer}</b>/{siteConfig.bufferSpots} buffer
         </div>
         <div>
           <b>{counts.checked}</b> checked in
@@ -103,6 +124,9 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
         </button>
         <button className="btn alt sm" type="button" onClick={() => router.refresh()}>
           Refresh
+        </button>
+        <button className="btn sm danger" type="button" onClick={() => setReset(true)}>
+          Reset database
         </button>
       </div>
       <label className="sr" htmlFor="q">
@@ -139,6 +163,7 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
               <tr key={r.id} className={r.status === "cancelled" ? "off" : ""}>
                 <td>
                   <Link href={`/v/${r.token}`}>{String(r.num).padStart(2, "0")}</Link>
+                  {r.buffer && <div className="flag">buffer</div>}
                   <div className="code">{r.code}</div>
                 </td>
                 <td>
@@ -179,6 +204,53 @@ export function AdminDashboard({ initial }: { initial: Row[] }) {
           </tbody>
         </table>
       </div>
+
+      {reset && (
+        <div className="admin-confirm" role="alertdialog" aria-modal="true" aria-labelledby="rs-t">
+          <form
+            className="card px-box"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (resetWord === "RESET" && !resetting) wipe();
+            }}
+          >
+            <h2 id="rs-t" className="h-display">
+              Wipe everything?
+            </h2>
+            <p>
+              This permanently deletes all {rows.length} registrations (active and cancelled), check-ins and rate limits. Every ticket stops working and
+              numbering restarts at #1. Export the CSV first if you need a copy. This can&apos;t be undone.
+            </p>
+            <label htmlFor="rs-word">
+              Type <b>RESET</b> to confirm
+            </label>
+            <input
+              id="rs-word"
+              className="slot admin-search"
+              autoComplete="off"
+              autoCapitalize="characters"
+              value={resetWord}
+              onChange={(e) => setResetWord(e.target.value)}
+              autoFocus
+            />
+            <div className="row2">
+              <button
+                className="btn alt sm"
+                type="button"
+                onClick={() => {
+                  setReset(false);
+                  setResetWord("");
+                }}
+              >
+                Keep data
+              </button>
+              <button className="btn sm danger" type="submit" disabled={resetWord !== "RESET" || resetting}>
+                {resetting ? "Wiping…" : "Wipe database"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {confirm && (
         <div className="admin-confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-t">

@@ -4,7 +4,7 @@ import { Dimension } from "@/components/site/Dimension";
 import { TopBar } from "@/components/site/TopBar";
 import { TermsContent } from "@/components/site/TermsContent";
 
-export const metadata: Metadata = { title: "Terms & privacy · MuCraft" };
+export const metadata: Metadata = { title: "Terms & Conditions · MuCraft" };
 
 export default function TermsPage() {
   return (

@@ -22,9 +22,9 @@ export const siteConfig = {
   /** {{EVENT_NAME}} */
   eventName: env(process.env.NEXT_PUBLIC_EVENT_NAME, "MuCraft Spawn Day"),
   /** {{EVENT_DATE}} (IST) */
-  eventDate: env(process.env.NEXT_PUBLIC_EVENT_DATE, "TBA"),
+  eventDate: env(process.env.NEXT_PUBLIC_EVENT_DATE, "Sun 13 Dec 2026, 10 AM"),
   /** {{EVENT_VENUE}} */
-  eventVenue: env(process.env.NEXT_PUBLIC_EVENT_VENUE, "TBA"),
+  eventVenue: env(process.env.NEXT_PUBLIC_EVENT_VENUE, "Speakeasy, CDS Corporate Tower"),
   /** {{COLLEGE_NAME}} */
   collegeName: env(process.env.NEXT_PUBLIC_COLLEGE_NAME, "your college"),
 
@@ -39,10 +39,16 @@ export const siteConfig = {
 
   /** {{PRIZE_FORMAT}} / {{PRIZE_PAYOUT}} */
   prizeFormat: env(process.env.NEXT_PUBLIC_PRIZE_FORMAT, "Winner takes ₹10,000"),
-  prizePayout: env(process.env.NEXT_PUBLIC_PRIZE_PAYOUT, "UPI or bank transfer within 7 days of the event"),
+  prizePayout: env(process.env.NEXT_PUBLIC_PRIZE_PAYOUT, "MU Reimbursement"),
 
-  /** Capacity is fixed at 50 (SPEC §1). The DB has a matching check constraint. */
+  /**
+   * Public capacity: the number the counter, copy and tickets show ("50 spots").
+   * The real total is `bufferSpots + capacity` (60). The first `bufferSpots`
+   * sign-ups are a hidden buffer: they keep tickets #1–#10 but don't move the
+   * public counter, and numbering restarts at #1 for the next 50.
+   */
   capacity: 50,
+  bufferSpots: 10,
   /** `almost_full` kicks in when this many (or fewer) spots remain. */
   almostFullThreshold: 10,
 
@@ -50,7 +56,7 @@ export const siteConfig = {
   prizeAmountInr: 10000,
 
   /** Terms version stored with each registration (SPEC §8). */
-  termsVersion: "2026-12-v1",
+  termsVersion: "2026-12-v2",
 
   /** How long the success sequence etc. polls capacity while visible (ms). */
   capacityPollMs: 15_000,
@@ -75,6 +81,22 @@ export const allowedEmailDomains: string[] = (process.env.ALLOWED_EMAIL_DOMAINS 
   .split(",")
   .map((d) => d.trim().toLowerCase().replace(/^@/, ""))
   .filter(Boolean);
+
+/** Total seats in the DB (buffer + public). The DB has a matching check constraint. */
+export const totalCapacity = siteConfig.bufferSpots + siteConfig.capacity;
+
+/** True for the hidden first-N buffer tickets (by internal serial number). */
+export const isBufferTicket = (serial: number) => serial <= siteConfig.bufferSpots;
+
+/** The number printed on a ticket: buffer tickets keep 1–10, the rest restart at 1. */
+export function displayTicketNumber(serial: number): number {
+  return isBufferTicket(serial) ? serial : serial - siteConfig.bufferSpots;
+}
+
+/** Public counter: buffer sign-ups don't count. */
+export function publicTaken(totalTaken: number): number {
+  return Math.min(siteConfig.capacity, Math.max(0, totalTaken - siteConfig.bufferSpots));
+}
 
 /** ₹10,000 – Indian grouping, no decimals (SPEC §1). */
 export function formatInr(amount: number = siteConfig.prizeAmountInr): string {

@@ -115,4 +115,16 @@ returns boolean language sql as $$
 $$;
 `,
   },
+  {
+    name: "0002_capacity_60.sql",
+    sql: `
+-- 60 seats in total: a hidden 10-seat buffer (tickets 1–10) + 50 public spots (11–60).
+alter table event_config drop constraint if exists event_config_capacity_check;
+alter table event_config add constraint event_config_capacity_check check (capacity between 1 and 60);
+alter table event_config alter column capacity set default 60;
+update event_config set capacity = 60 where id = 1;
+alter table registrations drop constraint if exists registrations_ticket_number_check;
+alter table registrations add constraint registrations_ticket_number_check check (ticket_number between 1 and 60);
+`,
+  },
 ];

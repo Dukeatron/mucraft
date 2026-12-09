@@ -1876,6 +1876,31 @@ footer a {
   position: relative;
   min-height: 100px;
 }
+.terms-doc h2 {
+  font-family: var(--display);
+  font-size: 20px;
+  margin: 22px 0 4px;
+}
+.terms-doc ol,
+.terms-doc ul {
+  margin: 4px 0 0;
+  padding-left: 1.6em;
+}
+.terms-doc ol {
+  list-style: decimal;
+}
+.terms-doc ul {
+  list-style: square;
+}
+.terms-doc li::marker {
+  font-weight: 700;
+}
+.terms-doc li + li {
+  margin-top: 4px;
+}
+.terms-doc section {
+  scroll-margin-top: 16px;
+}
 .terms-page {
   font-size: 16px;
   line-height: 1.55;
@@ -2082,6 +2107,19 @@ footer a {
 .admin-confirm h2 {
   font-size: 24px;
   margin-bottom: 8px;
+}
+.admin-confirm label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 700;
+}
+.admin-confirm .admin-search {
+  margin: 8px 0 0;
+  width: 100%;
+}
+.btn.danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .admin-confirm .row2 {
   display: grid;

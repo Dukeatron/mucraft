@@ -28,7 +28,7 @@ export async function startPg() {
     sql,
     async reset() {
       await sql`truncate registrations, rate_limits`;
-      await sql`update event_config set capacity = 50, opens_at = null, closes_at = null`;
+      await sql`update event_config set capacity = 60, opens_at = null, closes_at = null`;
     },
     async stop() {
       await sql.end();

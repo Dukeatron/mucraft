@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/server/admin";
 import { db } from "@/lib/server/db";
 import { listRegistrations } from "@/db/registry";
+import { displayTicketNumber, isBufferTicket } from "@/site.config";
 import { AdminDashboard, type Row } from "@/components/admin/AdminDashboard";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,8 @@ export default async function AdminPage() {
   if (!(await isAdmin())) redirect("/admin/login");
   const rows: Row[] = (await listRegistrations(await db())).map((r) => ({
     id: r.id,
-    num: r.ticket_number,
+    num: displayTicketNumber(r.ticket_number),
+    buffer: isBufferTicket(r.ticket_number),
     code: r.code,
     token: r.token,
     name: r.name,

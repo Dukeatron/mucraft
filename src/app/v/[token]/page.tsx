@@ -5,6 +5,7 @@ import { CheckIn } from "@/components/site/CheckIn";
 import { db } from "@/lib/server/db";
 import { ticketByToken } from "@/db/registry";
 import { isAdmin } from "@/lib/server/admin";
+import { displayTicketNumber, siteConfig } from "@/site.config";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ticket check · MuCraft", robots: { index: false, follow: false }, referrer: "no-referrer" };
@@ -31,7 +32,7 @@ export default async function VerifyPage({ params }: PageProps<"/v/[token]">) {
               <div>
                 <dt>PLAYER</dt>
                 <dd className="num">
-                  #{String(t.ticket_number).padStart(2, "0")} <small>/ 50</small>
+                  #{String(displayTicketNumber(t.ticket_number)).padStart(2, "0")} <small>/ {siteConfig.capacity}</small>
                 </dd>
               </div>
               <div>
