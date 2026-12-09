@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7EC8F2" />
+    <title>MuCraft · ₹10,000 cash prize · 50 spots only</title>
+    <meta
+      name="description"
+      content="MuCraft · ₹10,000 cash prize · 50 spots only"
+    />
+    <link rel="preload" href="fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Silkscreen";
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("fonts/silkscreen-400-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Atkinson Hyperlegible";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Atkinson Hyperlegible";
+        font-weight: 700;
+        font-display: swap;
+        src: url("fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Atkinson Hyperlegible";
+        font-weight: 400;
+        font-display: swap;
+        src: url("fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+20A0-20AB, U+20AD-20C4, U+2113;
+      }
+
+      :root {
+        --sky-1: #7ec8f2;
+        --sky-2: #96d3f6;
+        --sky-3: #addffa;
+        --sky-4: #bfe6ff;
+        --grass: #5dbb3f;
+        --grass-dk: #3e8e2a;
+        --dirt: #8b5a2b;
+        --dirt-dk: #5e3b1a;
+        --stone: #8a8f98;
+        --stone-dk: #4a4e57;
+        --ink: #1b1a24;
+        --ink-2: #2b2740;
+        --paper: #fff6e0;
+        --paper-dk: #e6d8b4;
+        --slot: #f2e8cc;
+        --mu: #ff5fa2;
+        --mu-dk: #c93c7c;
+        --mu-lt: #ff9cc7;
+        --gold: #ffc933;
+        --gold-dk: #c98a12;
+        --gold-lt: #ffe680;
+        --red: #b3261e;
+        --ok: #1f7a32;
+        --display: "Silkscreen", "Atkinson Hyperlegible", system-ui, sans-serif;
+        --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --safe-b: env(safe-area-inset-bottom, 0px);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.45;
+        color: var(--ink);
+        background: var(--sky-1);
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+      ::selection { background: var(--mu); color: var(--ink); }
+      img.px { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; display: block; flex-shrink: 0; }
+      button, input, select { font: inherit; color: inherit; }
+      a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+      :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--mu); }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      /* ---------- Desktop backdrop: pixel landscape behind a phone-width column ---------- */
+      .world {
+        position: fixed; inset: 0; z-index: -1;
+        background:
+          linear-gradient(var(--sky-1) 0 25%, var(--sky-2) 25% 50%, var(--sky-3) 50% 75%, var(--sky-4) 75%);
+      }
+      .world::before {
+        content: ""; position: absolute; inset: 0;
+        background: url("assets/bg/sunrise-860.webp") center bottom / cover no-repeat;
+        image-rendering: pixelated; opacity: 0.3;
+      }
+      .world::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16vh;
+        background:
+          linear-gradient(var(--grass) 0 24px, var(--grass-dk) 24px 32px, var(--dirt) 32px);
+      }
+      body[data-night="1"] .world { background: linear-gradient(#0b1030 0 25%, #17214f 25% 50%, #2b3a7a 50% 75%, #3e4f9a 75%); }
+      body[data-night="1"] .world::before { background-image: url("assets/bg/night-860.webp"); opacity: 0.8; }
+
+      .phone {
+        position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 100dvh;
+        overflow-x: clip;
+      }
+      @media (min-width: 520px) {
+        .phone { box-shadow: -4px 0 0 var(--ink), 4px 0 0 var(--ink); background: rgba(255,255,255,0.0); }
+      }
+
+      /* ---------- Pixel UI kit ---------- */
+      .px-box {
+        box-shadow:
+          0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+          0 8px 0 0 var(--ink);
+      }
+      .card {
+        position: relative; background: var(--paper); margin: 0 16px;
+        padding: 20px 16px 20px; color: var(--ink);
+      }
+      .card.px-box { box-shadow:
+          0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+          0 12px 0 0 var(--ink), inset 0 4px 0 0 #fff, inset 0 -4px 0 0 var(--paper-dk); }
+      .h-display { font-family: var(--display); font-weight: 700; letter-spacing: 0; line-height: 1.05; margin: 0; }
+
+      .btn {
+        --face: var(--mu); --lt: var(--mu-lt); --dk: var(--mu-dk);
+        position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; min-height: 56px; padding: 12px 20px; border: 0; cursor: pointer;
+        font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--ink);
+        background: var(--face); text-decoration: none;
+        box-shadow:
+          inset 4px 4px 0 0 var(--lt), inset -4px -4px 0 0 var(--dk),
+          0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+          0 8px 0 0 var(--ink);
+        transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn:active:not(:disabled), .btn.is-pressed {
+        transform: translateY(4px);
+        box-shadow:
+          inset 4px 4px 0 0 var(--dk), inset -4px -4px 0 0 var(--lt),
+          0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+          0 4px 0 0 var(--ink);
+      }
+      .btn:disabled { --face: #b9b3c4; --lt: #d6d1de; --dk: #8f899b; cursor: not-allowed; color: #4b4658; }
+      .btn.alt { --face: var(--paper); --lt: #fff; --dk: var(--paper-dk); }
+      .btn.sm { min-height: 44px; font-family: var(--body); font-size: 17px; padding: 8px 14px; }
+      .btn.gold { --face: var(--gold); --lt: var(--gold-lt); --dk: var(--gold-dk); }
+
+      /* Rupee: the display font has no U+20B9, so draw it from the sprite (SPEC §5.2 #16). */
+      .rupee {
+        --s: 4; display: inline-block; flex-shrink: 0;
+        width: calc(5px * var(--s)); height: calc(5px * var(--s));
+        margin-right: calc(var(--s) * 1px);
+        background: currentColor;
+        -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" width="5" height="5" shape-rendering="crispEdges"><rect x="0" y="0" width="5" height="1" fill="%23FFFFFF"/><rect x="3" y="1" width="1" height="1" fill="%23FFFFFF"/><rect x="0" y="2" width="5" height="1" fill="%23FFFFFF"/><rect x="2" y="3" width="1" height="1" fill="%23FFFFFF"/><rect x="3" y="4" width="2" height="1" fill="%23FFFFFF"/></svg>') no-repeat center / 100% 100%;
+        mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" width="5" height="5" shape-rendering="crispEdges"><rect x="0" y="0" width="5" height="1" fill="%23FFFFFF"/><rect x="3" y="1" width="1" height="1" fill="%23FFFFFF"/><rect x="0" y="2" width="5" height="1" fill="%23FFFFFF"/><rect x="2" y="3" width="1" height="1" fill="%23FFFFFF"/><rect x="3" y="4" width="2" height="1" fill="%23FFFFFF"/></svg>') no-repeat center / 100% 100%;
+        vertical-align: baseline;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 0; position: relative; z-index: 5; height: 64px;
+      }
+      .topbar .wm { width: 138px; height: 33px; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; padding: 0 16px 24px; text-align: center; isolation: isolate; }
+      .hero .stage { position: relative; height: 180px; margin: -8px auto 0; width: 100%; }
+      .cloud { position: absolute; z-index: 0; will-change: transform; }
+      @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(560px); } }
+      .island-wrap {
+        position: absolute; left: 50%; top: 0; width: 168px; height: 216px; margin-left: -84px;
+        animation: bob 4s ease-in-out infinite; z-index: 2;
+      }
+      @keyframes bob { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+      .island-wrap .island { position: absolute; left: 0; top: 0; }
+      .mu-actor { position: absolute; left: 36px; top: 74px; width: 32px; height: 32px; }
+      .mu-actor.hop { animation: hop 520ms steps(8, jump-none) 1; }
+      @keyframes hop { 0%,100% { transform: translateY(0); } 40%,60% { transform: translateY(-22px); } }
+      .spark { position: absolute; width: 10px; height: 10px; z-index: 4; }
+      .h1 {
+        font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1;
+        margin: 6px 0 14px; color: var(--ink);
+        text-shadow: 3px 3px 0 #fff;
+      }
+      .prize-badge {
+        position: relative; display: inline-flex; align-items: center; gap: 10px; overflow: hidden;
+        background: var(--ink); color: var(--gold); padding: 8px 16px 8px 10px; margin: 0 4px;
+        box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+          inset 0 0 0 2px var(--gold-dk), 0 8px 0 0 var(--gold-dk), 0 12px 0 0 var(--ink);
+        max-width: 100%; white-space: nowrap;
+      }
+      .prize-badge .amount { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; display: inline-flex; align-items: baseline; }
+      .prize-badge .amount .rupee { --s: 4; }
+      .prize-badge .cap { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1; text-align: left; color: var(--paper); letter-spacing: 0.02em; }
+      .prize-badge::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 24%; transform: skewX(-20deg);
+        background: rgba(255, 255, 255, 0.28); animation: shine 5s steps(24) infinite;
+      }
+      @keyframes shine { 0%, 70% { left: -40%; } 100% { left: 140%; } }
+      .sub { margin: 18px 0 14px; font-size: 16px; font-weight: 700; color: var(--ink); }
+      .sub span { white-space: nowrap; }
+      .spots { margin: 0 auto 18px; max-width: 360px; }
+      .bar {
+        display: grid; grid-template-columns: repeat(50, 1fr); gap: 2px; padding: 4px;
+        background: var(--ink); box-shadow: 0 0 0 0 transparent;
+      }
+      .bar i { display: block; height: 14px; background: #3d3a52; }
+      .bar i.on { background: var(--mu); box-shadow: inset 0 3px 0 0 var(--mu-lt); }
+      .bar i.flash { background: #fff !important; }
+      body[data-state="almost_full"] .bar { animation: glow 2s steps(6) infinite; }
+      @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--mu), 0 0 0 8px var(--ink); } }
+      .spots-label { margin: 10px 0 0; font-weight: 700; font-size: 16px; }
+      .spots-label b { font-family: var(--display); font-weight: 700; font-size: 24px; }
+
+      /* ---------- Prize card ---------- */
+      .section { padding: 28px 0 8px; }
+      .prize-card { text-align: left; }
+      .prize-card .big { display: flex; align-items: baseline; font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 1; color: var(--ink); margin: 4px 0 8px; }
+      .prize-card .big .rupee { --s: 6; }
+      .prize-card h2 { font-size: 24px; text-wrap: balance; }
+      .prize-card p { margin: 6px 0; }
+      .prize-card .chest { position: absolute; right: 12px; top: 12px; }
+      .link-btn { background: none; border: 0; padding: 10px 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; min-height: 44px; }
+
+      /* ---------- Form ---------- */
+      .form-card h2 { font-size: 24px; margin-bottom: 16px; text-wrap: balance; }
+      .field { margin: 0 0 18px; position: relative; }
+      .field label, .field .lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+      .field .opt { font-weight: 400; opacity: 0.8; }
+      .slot {
+        display: block; width: 100%; height: 52px; padding: 0 44px 0 14px; border: 0; border-radius: 0;
+        font-size: 17px; /* >=16px: stops iOS zoom-on-focus */ background: var(--slot); color: var(--ink);
+        box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+          inset 3px 3px 0 0 #cbbd94, inset -3px -3px 0 0 #fff;
+        -webkit-appearance: none; appearance: none;
+      }
+      .slot::placeholder { color: #6b6477; }
+      .slot:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px;
+        box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+          inset 3px 3px 0 0 #cbbd94, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--mu); }
+      .field.err .slot { box-shadow: 0 -2px 0 0 var(--red), 0 2px 0 0 var(--red), -2px 0 0 0 var(--red), 2px 0 0 0 var(--red),
+          inset 3px 3px 0 0 #e9b9b4, inset -3px -3px 0 0 #fff; background: #fff1ee; }
+      .field.err .slot:focus-visible { box-shadow: 0 -2px 0 0 var(--red), 0 2px 0 0 var(--red), -2px 0 0 0 var(--red), 2px 0 0 0 var(--red),
+          inset 3px 3px 0 0 #e9b9b4, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--mu); }
+      .field.shake { animation: shake 240ms steps(6); }
+      @keyframes shake { 0%,100% { transform: translateX(0); } 17% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 83% { transform: translateX(-4px); } }
+      .msg { margin: 8px 0 0; font-size: 15px; min-height: 0; }
+      .msg.e { color: var(--red); font-weight: 700; }
+      .msg.h { color: #4b4658; }
+      .tickmark { position: absolute; right: 14px; top: 40px; width: 16px; height: 16px; opacity: 0; transform: scale(0); pointer-events: none; }
+      .field.ok .tickmark { opacity: 1; animation: pop 220ms steps(4) forwards; }
+      @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.4); } 100% { transform: scale(1); } }
+      .phone-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }
+      .phone-row select.slot { padding: 0 8px 0 12px; background-image: none; }
+      .seg { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 12px; }
+      .seg label { margin: 0; }
+      .seg input { position: absolute; opacity: 0; pointer-events: none; }
+      .seg span {
+        display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 112px; padding: 0 14px;
+        font-family: var(--display); font-weight: 700; font-size: 16px; background: var(--slot); cursor: pointer;
+        box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
+      }
+      .seg input:checked + span { background: var(--mu); box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), inset 3px 3px 0 0 var(--mu-lt), inset -3px -3px 0 0 var(--mu-dk); }
+      .seg input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
+      .terms-row { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 18px; }
+      .cb { position: relative; width: 44px; height: 44px; flex-shrink: 0; margin: -4px 0 0 -8px; }
+      .cb input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+      .cb i { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; background: url("assets/sprites/checkbox@1x.png") 0 0 / 24px 24px; image-rendering: pixelated; }
+      .cb input:checked + i { background-image: url("assets/sprites/checkbox-f1@1x.png"); }
+      .cb input:focus-visible + i { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--mu); }
+      .terms-row.err .cb i { filter: drop-shadow(2px 0 0 var(--red)) drop-shadow(-2px 0 0 var(--red)); }
+      .terms-row .t { padding-top: 6px; font-size: 16px; }
+      .submit-wrap { position: sticky; bottom: 0; z-index: 8; padding: 12px 0 calc(12px + var(--safe-b)); margin: 0 -16px -20px; padding-left: 16px; padding-right: 16px; background: linear-gradient(to bottom, rgba(255,246,224,0), var(--paper) 22%); }
+      .btn .load { display: none; }
+      .btn.loading .txt { display: none; }
+      .btn.loading .load { display: block; }
+
+      /* ---------- States ---------- */
+      [data-only] { display: none; }
+      body[data-state="open"] [data-only~="open"],
+      body[data-state="almost_full"] [data-only~="almost_full"],
+      body[data-state="full"] [data-only~="full"],
+      body[data-state="closed"] [data-only~="closed"],
+      body[data-state="not_open"] [data-only~="not_open"],
+      body[data-state="already_in"] [data-only~="already_in"] { display: revert; }
+      body[data-state="open"] [data-only~="open"].flex, body[data-state="almost_full"] [data-only~="almost_full"].flex,
+      body[data-state="full"] [data-only~="full"].flex, body[data-state="closed"] [data-only~="closed"].flex { display: flex; }
+      body.reg-open [data-only~="reg"] { display: block; }
+      body[data-state="already_in"].show-form [data-only~="reg"] { display: block; }
+      body[data-state="already_in"] .hero .cta-wrap { display: none; }
+
+      .countdown { display: flex; justify-content: center; gap: 8px; margin: 4px 0 14px; }
+      .countdown div { background: var(--ink); color: var(--paper); min-width: 64px; padding: 8px 6px 6px; box-shadow: 0 4px 0 0 var(--ink-2), 0 -4px 0 0 var(--ink), 4px 0 0 0 var(--ink), -4px 0 0 0 var(--ink); }
+      .countdown b { display: block; font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+      .countdown small { font-size: 13px; font-weight: 700; color: var(--mu-lt); }
+      .notice { text-align: center; }
+      .notice h2 { font-size: 32px; margin: 6px 0 8px; }
+      .notice p { margin: 6px 0; }
+      .notice .stack { display: flex; flex-direction: column; gap: 18px; align-items: stretch; margin-top: 18px; }
+      body[data-night="1"] .hero .sub, body[data-night="1"] .spots-label { color: var(--paper); text-shadow: 2px 2px 0 var(--ink); }
+      /* the notice card carries the headline in full/closed; keep the h1 for screen readers */
+      body[data-night="1"] .hero .h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+      /* already in */
+      .in-card { text-align: center; }
+      .in-card h2 { font-size: 32px; margin-bottom: 14px; }
+      .mini-ticket { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--ink); color: var(--paper); padding: 10px 12px; margin: 0 4px 16px; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
+      .mini-ticket b { display: block; font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--mu); line-height: 1.1; }
+      .mini-ticket span { font-size: 14px; }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 36px 16px calc(40px + var(--safe-b)); margin-top: 28px; background: var(--ink); color: var(--paper); text-align: center; position: relative; }
+      footer::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; background: linear-gradient(var(--grass) 0 8px, var(--grass-dk) 8px 12px, var(--dirt) 12px); }
+      footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 0 0 14px; }
+      footer a, footer .link-btn { color: var(--paper); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+      footer .fine { font-size: 14px; color: #cfc9dc; margin: 8px auto; max-width: 36ch; }
+      footer .disc { font-size: 13px; letter-spacing: 0.04em; color: #e9e3f5; margin: 18px auto 0; max-width: 34ch; line-height: 1.5; }
+
+      /* ---------- Terms drawer ---------- */
+      .scrim { position: fixed; inset: 0; background: rgba(27, 26, 36, 0.6); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 150ms steps(3); }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      .sheet {
+        position: fixed; left: 50%; bottom: 0; z-index: 41; width: 100%; max-width: 480px; max-height: 86dvh;
+        transform: translate(-50%, 105%); visibility: hidden; transition: transform 240ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 240ms;
+        background: var(--paper); display: flex; flex-direction: column;
+        box-shadow: 0 -4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink);
+      }
+      .sheet.open { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+      .sheet .grab { width: 56px; height: 8px; margin: 10px auto 0; background: var(--ink); opacity: 0.8; }
+      .sheet header { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 8px 20px; }
+      .sheet h2 { font-size: 16px; }
+      .x-btn { width: 44px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
+      .sheet .body { padding: 0 20px 12px; overflow-y: auto; font-size: 16px; line-height: 1.5; overscroll-behavior: contain; }
+      .sheet .body h3 { font-family: var(--body); font-size: 17px; margin: 14px 0 2px; }
+      .sheet .body p { margin: 0; }
+      .sheet .body section.hl { background: var(--gold-lt); margin: 8px -8px; padding: 4px 8px 8px; box-shadow: 0 0 0 3px var(--ink); }
+      .sheet .ver { font-size: 14px; color: #4b4658; margin: 4px 0 8px; }
+      .sheet footer { all: unset; display: block; padding: 12px 20px calc(16px + var(--safe-b)); background: var(--paper); box-shadow: 0 -4px 0 0 var(--paper-dk); }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 60; width: calc(100% - 24px); max-width: 440px;
+        transform: translate(-50%, -140%); transition: transform 260ms cubic-bezier(.2,.9,.2,1);
+        background: var(--ink); color: var(--paper); padding: 12px 14px; font-weight: 700; font-size: 16px; line-height: 1.35;
+        display: flex; gap: 12px; align-items: center;
+        box-shadow: 0 0 0 3px var(--mu), 0 6px 0 3px var(--mu-dk);
+      }
+      .toast.show { transform: translate(-50%, 0); }
+
+      /* ---------- Views & transitions ---------- */
+      .view { display: none; }
+      .view.active { display: block; animation: viewin 220ms cubic-bezier(.2,.8,.2,1) both; }
+      body.first .view.active { animation: none; }
+      @keyframes viewin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Ticket ---------- */
+      .t-page { padding: 8px 16px 40px; text-align: center; }
+      .t-page h1 { font-size: 24px; margin: 10px 0 6px; text-shadow: 3px 3px 0 #fff; }
+      .t-page .t-sub { margin: 0 auto 4px; font-weight: 700; max-width: 30ch; }
+      .t-page .t-sub2 { margin: 0 auto 18px; max-width: 30ch; }
+      .ticket-stage { position: relative; width: min(100%, 340px); margin: 0 auto; }
+      .ticket-fx { position: relative; filter: drop-shadow(4px 0 0 var(--ink)) drop-shadow(-4px 0 0 var(--ink)) drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 -4px 0 var(--ink)) drop-shadow(0 10px 0 rgba(27,26,36,0.35)); }
+      .ticket {
+        --p: 66%; position: relative; width: 100%; aspect-ratio: 9 / 16; min-height: 604px; display: flex; flex-direction: column;
+        background: var(--paper); color: var(--ink); text-align: left; overflow: hidden;
+        clip-path: polygon(
+          0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+          calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+          100% calc(var(--p) - 14px), calc(100% - 4px) calc(var(--p) - 14px), calc(100% - 4px) calc(var(--p) - 10px), calc(100% - 8px) calc(var(--p) - 10px),
+          calc(100% - 8px) calc(var(--p) + 10px), calc(100% - 4px) calc(var(--p) + 10px), calc(100% - 4px) calc(var(--p) + 14px), 100% calc(var(--p) + 14px),
+          100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+          8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px),
+          0 calc(var(--p) + 14px), 4px calc(var(--p) + 14px), 4px calc(var(--p) + 10px), 8px calc(var(--p) + 10px),
+          8px calc(var(--p) - 10px), 4px calc(var(--p) - 10px), 4px calc(var(--p) - 14px), 0 calc(var(--p) - 14px)
+        );
+      }
+      .t-top { position: relative; height: 92px; flex: none; background: linear-gradient(var(--sky-1) 0 25%, var(--sky-2) 25% 50%, var(--sky-3) 50% 75%, var(--sky-4) 75%); display: grid; place-items: center; }
+      .t-top .cloud { animation: none; }
+      .t-ink { flex: none; background: var(--ink); color: var(--paper); text-align: center; padding: 12px 14px 16px; }
+      .t-ink .et { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: 0.02em; line-height: 1; }
+      .t-ink .en { font-size: 14px; margin-top: 4px; color: #d8d2e6; }
+      .t-ink .pn { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; color: var(--mu); margin: 10px 0 10px; white-space: nowrap; }
+      .t-ink .pn small { font-size: 16px; color: var(--mu-lt); }
+      .ribbon { display: inline-flex; align-items: center; gap: 8px; background: var(--ink-2); color: var(--gold); padding: 4px 12px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 16px; box-shadow: 0 0 0 2px var(--gold-dk); white-space: nowrap; }
+      .ribbon .rupee { --s: 2; margin-right: 2px; }
+      .btn.long { font-size: 16px; }
+      .t-paper { flex: none; padding: 12px 16px 18px; margin: 0; display: grid; gap: 8px; }
+      .t-paper dt { font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #5b556b; }
+      .t-paper dd { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.15; }
+      .t-paper dd.name { font-family: var(--display); font-weight: 700; font-size: 24px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.05; }
+      .t-paper .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .badge { display: inline-block; margin-left: 6px; padding: 0 6px; font-weight: 700; font-size: 12px; background: var(--grass); color: var(--ink); vertical-align: 2px; }
+      .perf { position: absolute; left: 12px; right: 12px; top: var(--p); height: 4px; transform: translateY(-2px); background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 10px); opacity: 0.85; }
+      .t-stub { position: relative; flex: 1; display: flex; align-items: center; gap: 14px; padding: 12px 16px 4px; }
+      .t-stub-in { display: flex; align-items: center; gap: 14px; width: 100%; }
+      .qr { width: 104px; height: 104px; padding: 6px; background: #fff; flex: none; box-shadow: 0 0 0 3px var(--ink); }
+      .qr svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+      .code { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; }
+      .code-l { font-size: 13px; color: #5b556b; margin-bottom: 4px; font-weight: 700; }
+      .stamp {
+        position: absolute; right: 12px; top: 6px; transform: rotate(-12deg) scale(1);
+        font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--mu-dk); border: 4px solid var(--mu-dk); padding: 2px 8px; background: rgba(255,246,224,0.6);
+        letter-spacing: 0.06em; opacity: 0;
+      }
+      .ticket.stamped .stamp { opacity: 1; animation: slam 120ms steps(4) both; }
+      @keyframes slam { from { transform: rotate(-12deg) scale(1.6); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+      .t-bot { flex: none; display: flex; align-items: flex-end; gap: 10px; padding: 8px 14px 18px; background: var(--ink); color: var(--paper); }
+      .t-bot .mu-wrap { position: relative; width: 48px; height: 64px; flex: none; }
+      .t-bot .mu-wrap .mu { position: absolute; left: 0; bottom: 16px; }
+      .t-bot .mu-wrap .gr { position: absolute; left: 0; bottom: 0; }
+      .t-bot .ig { font-weight: 700; font-size: 17px; }
+      .t-bot .tiny { font-size: 9px; line-height: 1.25; letter-spacing: 0.02em; color: #cfc9dc; margin-top: 2px; }
+      .ticket::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 26%; left: -40%; transform: skewX(-18deg); background: rgba(255,255,255,0.22); pointer-events: none; animation: tshine 6s steps(30) infinite 2.5s; }
+      @keyframes tshine { 0%, 80% { left: -40%; } 100% { left: 130%; } }
+      .ticket.rise { animation: rise 520ms cubic-bezier(.3,1.5,.5,1) both; }
+      @keyframes rise { from { transform: translateY(40px) scale(0.8) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+      .t-actions { margin: 26px auto 0; width: min(100%, 340px); display: grid; gap: 18px; opacity: 1; }
+      .t-actions.pre { opacity: 0; transform: translateY(8px); }
+      .t-actions.in { animation: fadeup 300ms ease-out both; }
+      @keyframes fadeup { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      .t-actions .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .hint { font-size: 15px; margin: 0; padding: 10px 12px; background: rgba(255,246,224,0.9); box-shadow: 0 0 0 2px var(--ink); text-align: left; }
+      .note { font-size: 15px; font-weight: 700; margin: 0; }
+      .ig-banner { display: none; align-items: flex-start; gap: 10px; text-align: left; margin: 0 auto 16px; width: min(100%, 340px); background: var(--gold-lt); padding: 10px 12px; font-size: 15px; box-shadow: 0 0 0 3px var(--ink); }
+      .ig-banner.on { display: flex; }
+      .ig-banner button { margin-left: auto; width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; flex: none; display: grid; place-items: center; }
+      .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; margin: 0 0 6px 0; }
+
+      /* ---------- Success sequence ---------- */
+      .seq { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(27,26,36,0.55); cursor: pointer; }
+      .seq.on { display: grid; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 6px; padding: 12px; background: #7a7488; box-shadow: 0 0 0 4px var(--ink), 0 10px 0 4px var(--ink); }
+      .grid3 .s { background: #4a455a; box-shadow: inset 3px 3px 0 0 #2b2740, inset -3px -3px 0 0 #8e88a0; display: grid; place-items: center; overflow: hidden; }
+      .grid3 .s img { transform: translateY(-120px); opacity: 0; }
+      .grid3 .s img.drop { animation: drop 260ms cubic-bezier(.3,1.6,.5,1) forwards; }
+      @keyframes drop { 0% { transform: translateY(-120px); opacity: 0; } 70% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+      .flash { position: fixed; inset: 0; background: #fff; z-index: 55; opacity: 0; pointer-events: none; }
+      .flash.on { opacity: 1; }
+      .seq-label { position: absolute; bottom: 14%; left: 0; right: 0; text-align: center; color: var(--paper); font-family: var(--display); font-weight: 700; font-size: 16px; text-shadow: 2px 2px 0 var(--ink); }
+      canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 56; pointer-events: none; }
+      .shake { animation: scr 160ms steps(4) 1; }
+      @keyframes scr { 0% { transform: translate(2px, 0); } 25% { transform: translate(-2px, 2px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(-2px, 0); } 100% { transform: none; } }
+      .form-out { transition: transform 150ms steps(3), opacity 150ms steps(3); transform: scale(0.96); opacity: 0.4; }
+
+      /* ---------- Find view ---------- */
+      .find { padding: 8px 0 40px; }
+      .find .card { margin-top: 12px; }
+      .find h1 { font-size: 24px; margin: 6px 16px 14px; text-shadow: 3px 3px 0 #fff; }
+      .find .back { margin-left: 16px; }
+
+      /* ---------- Demo switcher (not part of the site) ---------- */
+      .demo { position: fixed; top: 8px; right: 8px; z-index: 70; font-family: system-ui, sans-serif; font-size: 14px; }
+      .demo > button { background: #fff; color: #1b1a24; border: 2px dashed #1b1a24; padding: 8px 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
+      .demo .panel { display: none; position: absolute; top: 50px; right: 0; width: 250px; background: #fff; border: 2px solid #1b1a24; padding: 10px; flex-direction: column; gap: 6px; max-height: calc(100dvh - 70px); overflow: auto; }
+      .demo.open .panel { display: flex; }
+      .demo .panel h3 { margin: 6px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
+      .demo .panel button.s { text-align: left; padding: 8px 10px; background: #f3f3f7; border: 2px solid transparent; cursor: pointer; min-height: 40px; }
+      .demo .panel button.s[aria-pressed="true"] { border-color: #ff5fa2; background: #ffe4f0; font-weight: 700; }
+      .demo .panel p { margin: 4px 0; font-size: 12.5px; color: #444; line-height: 1.4; }
+      .demo .panel label { display: flex; gap: 8px; align-items: center; font-size: 13px; min-height: 36px; }
+      @media (min-width: 1000px) {
+        .demo { top: 16px; left: 16px; right: auto; }
+        .demo .panel { left: 0; right: auto; }
+      }
+
+      /* ---------- Accessibility modes ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        .view.active { animation: none; }
+        canvas.confetti { display: none; }
+        .toast { transform: translate(-50%, 0); opacity: 0; transition: opacity 150ms linear !important; }
+        .toast.show { opacity: 1; }
+        .ticket.rise, .t-actions.in { animation: none !important; }
+        .ticket.stamped .stamp { opacity: 1; }
+      }
+      @media (prefers-contrast: more) {
+        .world::before { display: none; }
+        :focus-visible { outline-width: 5px; }
+        .slot, .seg span { box-shadow: 0 0 0 4px var(--ink); }
+      }
+      @media (max-width: 359px) {
+        .prize-badge { padding-right: 10px; gap: 6px; }
+        .h1 { font-size: 24px; }
+        .prize-badge .amount { font-size: 24px; }
+        .prize-badge .amount .rupee { --s: 3; }
+        .form-card h2 { font-size: 16px; }
+        .phone-row { grid-template-columns: 84px 1fr; }
+        .topbar .wm { width: 115px; height: auto; }
+      }
+    </style>
+  </head>
+  <body data-state="open" class="first">
+    <div class="world" aria-hidden="true"></div>
+    <div class="sr" aria-live="polite" id="live"></div>
+
+    <div class="phone" id="phone">
+      <!-- ================= LANDING ================= -->
+      <div class="view active" id="view-landing">
+        <header class="topbar">
+          <img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" />
+        </header>
+
+        <main>
+          <section class="hero" id="hero">
+            <div class="stage" aria-hidden="true">
+              <img class="px cloud" src="assets/sprites/cloud@1x.png" width="72" height="30" style="top: 20px; animation: drift 48s linear infinite -10s" alt="" />
+              <img class="px cloud" src="assets/sprites/cloud@1x.png" width="48" height="20" style="top: 96px; animation: drift 70s linear infinite -42s; opacity: .9" alt="" />
+              <img class="px cloud" src="assets/sprites/cloud@1x.png" width="96" height="40" style="top: 150px; animation: drift 34s linear infinite -4s" alt="" />
+              <div class="island-wrap">
+                <img class="px island" src="assets/sprites/island@1x.png" width="168" height="216" alt="" />
+                <img class="px mu-actor" id="mu" src="assets/sprites/mu@1x.png" width="32" height="32" alt="" />
+                <img class="px spark" data-sp="0" src="assets/sprites/sparkle@1x.png" width="10" height="10" style="left: 92px; top: 92px" alt="" />
+                <img class="px spark" data-sp="1" src="assets/sprites/sparkle@1x.png" width="10" height="10" style="left: 72px; top: 116px" alt="" />
+                <img class="px spark" data-sp="2" src="assets/sprites/sparkle@1x.png" width="10" height="10" style="left: 104px; top: 124px" alt="" />
+              </div>
+            </div>
+
+            <h1 class="h1" id="h1">Join the server.</h1>
+
+            <div class="prize-badge" role="text" aria-label="₹10,000 cash prize">
+              <img class="px" id="chest" src="assets/sprites/chest@1x.png" width="48" height="48" alt="" />
+              <span class="amount"><span class="rupee" aria-hidden="true"></span>10,000</span>
+              <span class="cap">CASH<br />PRIZE</span>
+            </div>
+
+            <p class="sub">
+              <span>MuCraft Spawn Day</span> · <span>Date TBA</span> · <span>Venue TBA</span>
+            </p>
+
+            <div class="spots" id="spots">
+              <div class="bar" id="bar" role="img" aria-label="37 of 50 spots claimed"></div>
+              <p class="spots-label" id="spots-label"></p>
+            </div>
+
+            <!-- Per-state calls to action -->
+            <div class="cta-wrap">
+              <div data-only="open almost_full">
+                <button class="btn" id="cta" type="button">Claim your spot</button>
+              </div>
+              <div data-only="not_open">
+                <div class="countdown" id="countdown" role="timer" aria-label="Time until spots drop"></div>
+                <p style="font-weight:700;margin:0 0 14px">Spots drop soon. Follow us on Instagram for the drop.</p>
+                <a class="btn alt long" href="#" onclick="return false">Follow @mucraft.official</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Full / closed -->
+          <section class="section" data-only="full closed">
+            <div class="card px-box notice">
+              <h2 class="h-display" data-only="full">Server full.</h2>
+              <h2 class="h-display" data-only="closed">Registrations closed.</h2>
+              <p data-only="full">All 50 spots are claimed. Follow <b>@mucraft.official</b> so you're first in line next time.</p>
+              <p data-only="closed">Registrations are closed. See you at the event!</p>
+              <div class="stack">
+                <a class="btn alt long" href="#" data-go="find">Lost your ticket?</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Already in -->
+          <section class="section" data-only="already_in">
+            <div class="card px-box in-card">
+              <h2 class="h-display">You're in!</h2>
+              <div class="mini-ticket">
+                <img class="px" src="assets/sprites/mu@1x.png" width="48" height="48" alt="" />
+                <div><b id="mini-num">PLAYER #07</b><span id="mini-name">Alex Rao</span> · playing for ₹10,000</div>
+              </div>
+              <button class="btn" type="button" data-go="ticket">View ticket</button>
+              <button class="link-btn" type="button" id="reg-other" style="margin-top:14px">Register someone else</button>
+            </div>
+          </section>
+
+          <section class="section" data-only="open almost_full not_open already_in">
+            <div class="card px-box prize-card" id="prize-card">
+              <img class="px chest" src="assets/sprites/chest@1x.png" width="72" height="72" alt="" aria-hidden="true" />
+              <h2 class="h-display">What's up for grabs</h2>
+              <div class="big"><span class="rupee" aria-hidden="true"></span><span aria-label="10,000 rupees">10,000</span></div>
+              <p><b>In cash.</b> Winner takes ₹10,000. Only 50 players get a shot.</p>
+              <p>Paid by UPI or bank transfer within 7 days of the event.</p>
+              <button class="link-btn" type="button" id="prize-rules">Prize rules</button>
+            </div>
+          </section>
+
+          <section class="section" id="form-section" data-only="open almost_full reg">
+            <form class="card px-box form-card" id="form" novalidate autocomplete="on">
+              <h2 class="h-display">Create your player</h2>
+
+              <div class="field" id="f-name">
+                <label for="name">Your name</label>
+                <input class="slot" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="name-m" />
+                <img class="px tickmark" src="assets/sprites/tick@1x.png" width="16" height="16" alt="" />
+                <p class="msg" id="name-m" aria-live="polite"></p>
+              </div>
+
+              <div class="field" id="f-phone">
+                <label for="phone-n">WhatsApp number</label>
+                <div class="phone-row">
+                  <select class="slot" id="cc" aria-label="Country code">
+                    <option>+91</option><option>+1</option><option>+44</option><option>+971</option><option>+65</option><option>Other</option>
+                  </select>
+                  <input class="slot" id="phone-n" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" aria-describedby="phone-m" />
+                </div>
+                <img class="px tickmark" src="assets/sprites/tick@1x.png" width="16" height="16" alt="" />
+                <p class="msg h" id="phone-m" aria-live="polite">We'll add you to the event WhatsApp group.</p>
+              </div>
+
+              <div class="field" id="f-email">
+                <label for="email">College email</label>
+                <input class="slot" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-describedby="email-m" />
+                <img class="px tickmark" src="assets/sprites/tick@1x.png" width="16" height="16" alt="" />
+                <p class="msg" id="email-m" aria-live="polite"></p>
+              </div>
+
+              <div class="field" id="f-mc">
+                <span class="lbl" id="mc-l">Minecraft username <span class="opt">(optional)</span></span>
+                <div class="seg" role="radiogroup" aria-labelledby="mc-l">
+                  <label><input type="radio" name="ed" value="Java" checked /><span>Java</span></label>
+                  <label><input type="radio" name="ed" value="Bedrock" /><span>Bedrock</span></label>
+                </div>
+                <input class="slot" id="mc" name="mc" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-labelledby="mc-l" aria-describedby="mc-m" />
+                <p class="msg" id="mc-m" aria-live="polite"></p>
+              </div>
+
+              <div class="terms-row" id="f-terms">
+                <span class="cb"><input type="checkbox" id="terms" aria-describedby="terms-m" /><i aria-hidden="true"></i></span>
+                <div class="t">
+                  <label for="terms" style="display:inline;font-weight:400;margin:0">I've read and agree to the</label>
+                  <button type="button" class="link-btn" id="open-terms" style="min-height:44px;padding:0 0 0 4px">Terms &amp; Conditions</button>
+                  <p class="msg e" id="terms-m" aria-live="polite" style="margin:0"></p>
+                </div>
+              </div>
+
+              <div class="submit-wrap">
+                <button class="btn" type="submit" id="submit">
+                  <span class="txt">Spawn in →</span>
+                  <img class="px load" id="loader" src="assets/sprites/loading@1x.png" width="42" height="12" alt="" />
+                  <span class="sr loadtxt"></span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <footer>
+            <div class="links">
+              <a href="#" onclick="return false">Instagram @mucraft.official</a>
+              <button class="link-btn" type="button" data-go="find">Lost your ticket?</button>
+            </div>
+            <div class="links">
+              <button class="link-btn" type="button" id="foot-terms">Terms</button>
+              <button class="link-btn" type="button" id="foot-priv">Privacy</button>
+            </div>
+            <p class="fine">Questions? Contact @mucraft.official on Instagram.</p>
+            <p class="fine">Photos: placeholder backgrounds, to be replaced with credited Unsplash photos.</p>
+            <p class="disc">NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+          </footer>
+        </main>
+      </div>
+
+      <!-- ================= TICKET ================= -->
+      <div class="view" id="view-ticket">
+        <div class="topbar"><img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" /></div>
+        <div class="t-page">
+          <button class="link-btn back" type="button" data-go="landing">← Back</button>
+          <h1 class="h-display" id="t-title">You're in, Alex!</h1>
+          <p class="t-sub">Save this ticket. You'll show it at the entry.</p>
+          <p class="t-sub2">You're one of 50 playing for ₹10,000.</p>
+
+          <div class="ig-banner" id="ig-banner">
+            <span><b>Saving not working?</b> Tap <b>•••</b> → <b>Open in browser</b>.</span>
+            <button type="button" id="ig-x" aria-label="Dismiss"><img class="px" src="assets/sprites/icon-close@1x.png" width="24" height="24" alt="" /></button>
+          </div>
+
+          <div class="ticket-stage" id="ticket-stage">
+            <div class="ticket-fx">
+              <article class="ticket" id="ticket" aria-label="MuCraft entry ticket">
+                <div class="t-top" aria-hidden="true">
+                  <img class="px cloud" src="assets/sprites/cloud@1x.png" width="48" height="20" style="left: 14px; top: 8px" alt="" />
+                  <img class="px cloud" src="assets/sprites/cloud@1x.png" width="72" height="30" style="right: 10px; bottom: 6px" alt="" />
+                  <img class="px" src="assets/sprites/wordmark@1x.png" width="184" height="44" alt="" style="position:relative" />
+                </div>
+                <div class="t-ink">
+                  <div class="et">ENTRY TICKET</div>
+                  <div class="en">MuCraft Spawn Day</div>
+                  <div class="pn" id="tk-num">PLAYER #07 <small>/ 50</small></div>
+                  <div class="ribbon">
+                    <img class="px" src="assets/sprites/chest-f2@1x.png" width="24" height="24" alt="" />
+                    <span>PLAYING FOR&nbsp;<span class="rupee" aria-hidden="true"></span>10,000</span>
+                  </div>
+                </div>
+                <dl class="t-paper">
+                  <div><dt>NAME</dt><dd class="name" id="tk-name">Alex Rao</dd></div>
+                  <div id="tk-ign-row"><dt>IGN</dt><dd><span id="tk-ign">MuFan_07</span><span class="badge" id="tk-ed">JAVA</span></dd></div>
+                  <div class="two"><div><dt>WHEN</dt><dd>Date TBA</dd></div><div><dt>WHERE</dt><dd>Venue TBA</dd></div></div>
+                </dl>
+                <div class="perf" aria-hidden="true"></div>
+                <div class="t-stub">
+                  <div class="t-stub-in">
+                    <div class="qr" aria-label="QR code that opens the ticket verification page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#1B1A24" d="M0 0.5h7m1 0h1m4 0h2m2 0h2m2 0h2m3 0h7M0 1.5h1m5 0h1m1 0h2m1 0h4m1 0h1m1 0h3m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h6m3 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m4 0h1m4 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m2 0h5m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 7.5h3m1 0h2m1 0h1m5 0h1M0 8.5h1m2 0h7m1 0h1m1 0h2m1 0h2m2 0h1m3 0h2m2 0h1m1 0h3M0 9.5h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m4 0h3M0 10.5h1m2 0h1m2 0h2m3 0h3m1 0h2m5 0h3m3 0h5M9 11.5h1m2 0h2m4 0h1m1 0h3m1 0h4m2 0h3M1 12.5h3m1 0h4m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m3 0h2M0 13.5h1m4 0h1m2 0h1m4 0h2m3 0h3m3 0h2m1 0h1M2 14.5h1m1 0h1m1 0h1m1 0h1m5 0h2m3 0h3m2 0h1m1 0h1m2 0h1M0 15.5h1m1 0h2m1 0h1m3 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1M0 16.5h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h5M1 17.5h3m4 0h3m1 0h4m1 0h4m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1M0 18.5h2m1 0h5m1 0h2m1 0h8m1 0h3m2 0h2m1 0h2m1 0h1M0 19.5h3m4 0h2m3 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1M3 20.5h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m4 0h1m1 0h1m1 0h2M0 21.5h5m2 0h1m1 0h6m2 0h1m3 0h1m2 0h1m2 0h4M0 22.5h1m5 0h1m1 0h2m1 0h4m4 0h2m1 0h4m1 0h1m2 0h3M0 23.5h1m1 0h2m3 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h2m1 0h2M0 24.5h3m1 0h5m4 0h2m1 0h1m3 0h1m2 0h6m2 0h1M8 25.5h1m2 0h4m1 0h2m3 0h1m2 0h1m3 0h1m1 0h2M0 26.5h7m1 0h2m4 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h2m1 0h1m1 0h2m1 0h5m3 0h3m1 0h1M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h8m2 0h2M0 29.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h3m3 0h1m1 0h2m1 0h1m2 0h1m1 0h1M0 30.5h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m2 0h6M0 31.5h1m5 0h1m11 0h3m1 0h3m2 0h6M0 32.5h7m1 0h2m2 0h2m1 0h6m3 0h7"/></svg></div>
+                    <div>
+                      <div class="code-l">CODE</div>
+                      <div class="code" id="tk-code">MUC-7KQ2</div>
+                    </div>
+                  </div>
+                  <div class="stamp" aria-hidden="true">CLAIMED</div>
+                </div>
+                <div class="t-bot">
+                  <div class="mu-wrap" aria-hidden="true">
+                    <img class="px gr" src="assets/sprites/grass-top@1x.png" width="48" height="48" style="height:16px;object-fit:cover;object-position:top" alt="" />
+                    <img class="px mu" src="assets/sprites/mu-f3@1x.png" width="48" height="48" alt="" />
+                  </div>
+                  <div>
+                    <div class="ig">@mucraft.official</div>
+                    <div class="tiny">NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="t-actions" id="t-actions">
+            <button class="btn long" type="button" id="save-btn"><img class="px" src="assets/sprites/icon-download@1x.png" width="24" height="24" alt="" style="filter: none" />Save ticket to Photos</button>
+            <p class="hint">Or press and hold the ticket → <b>Save to Photos</b> / <b>Download image</b>.</p>
+            <div class="row">
+              <button class="btn alt sm" type="button" id="story-btn">Share to story</button>
+              <button class="btn alt sm" type="button" id="copy-btn">Copy link</button>
+            </div>
+            <p class="note">Show this at the entry. Bring your college ID.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= FIND ================= -->
+      <div class="view" id="view-find">
+        <div class="topbar"><img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" /></div>
+        <div class="find">
+          <button class="link-btn back" type="button" data-go="landing">← Back</button>
+          <h1 class="h-display">Lost your ticket?</h1>
+          <form class="card px-box" id="find-form" novalidate>
+            <p style="margin-top:0">Enter the college email and WhatsApp number you registered with.</p>
+            <div class="field"><label for="fe">College email</label><input class="slot" id="fe" type="email" inputmode="email" autocomplete="email" autocapitalize="off" /></div>
+            <div class="field"><label for="fp">WhatsApp number</label><input class="slot" id="fp" type="tel" inputmode="tel" autocomplete="tel-national" /></div>
+            <p class="msg e" id="find-m" aria-live="polite"></p>
+            <button class="btn" type="submit">Find my ticket</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TERMS SHEET ================= -->
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1">
+      <div class="grab" aria-hidden="true"></div>
+      <header>
+        <h2 class="h-display" id="sheet-t">Terms &amp; Conditions</h2>
+        <button class="x-btn" type="button" id="sheet-x" aria-label="Close"><img class="px" src="assets/sprites/icon-close@1x.png" width="24" height="24" alt="" /></button>
+      </header>
+      <div class="body" id="sheet-body">
+        <p class="ver">Version 2026-12-v1 · draft wording, to be replaced by the organizers.</p>
+        <h3>1. Eligibility</h3><p>Open to current students of your college with a valid official college email.</p>
+        <h3>2. Limited spots</h3><p>50 spots, first come, first served. A ticket confirms your spot, subject to these terms.</p>
+        <h3>3. One per person</h3><p>One registration per person, email and phone number. Duplicate or fake registrations may be cancelled without notice.</p>
+        <h3>4. Entry</h3><p>Show your ticket (QR code) and college ID at entry. Tickets are personal and non-transferable.</p>
+        <h3>5. WhatsApp</h3><p>By registering, you agree to be added to the event WhatsApp group for updates. You can leave at any time.</p>
+        <h3>6. Conduct</h3><p>Be respectful to everyone, in person and on the server. Organizers may remove anyone who harasses others, cheats or disrupts the event.</p>
+        <h3>7. Changes</h3><p>Organizers may change the schedule or venue, or cancel. Updates will be posted on WhatsApp and @mucraft.official.</p>
+        <h3>8. Photos</h3><p>Photos and videos may be taken at the event and shared on MuCraft's social media. Tell an organizer if you'd prefer not to appear.</p>
+        <h3>9. Your data (privacy notice)</h3><p>We collect your name, WhatsApp number, college email and (optionally) Minecraft username <b>only to run this event</b>: confirming your spot, contacting you, and checking you in. Only MuCraft organizers can see it. It is not sold or shared. It is deleted within 30 days after the event. To see or delete your data earlier, contact @mucraft.official on Instagram.</p>
+        <section id="terms-10"><h3>10. Cash prize</h3><p>The prize is <b>₹10,000</b> in total: winner takes ₹10,000. Only registered participants who attend and play are eligible. Before payout, winners must show their college ID, and it must match their registration. Payment is made by UPI or bank transfer within 7 days of the event to an account in the winner's own name. Cheating, using someone else's ticket, or breaking these terms means losing the prize. The organizers' decision on winners is final. If the event is cancelled, the prize may be carried over to a rescheduled event. Organizers should confirm any tax requirements that apply to the payout.</p></section>
+        <h3>11. Not affiliated</h3><p>NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      </div>
+      <footer><button class="btn" type="button" id="agree">I agree</button></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"><img class="px" src="assets/sprites/icon-heart@1x.png" width="24" height="24" alt="" /><span id="toast-t"></span></div>
+    <div class="seq" id="seq" aria-hidden="true"><div class="grid3" id="grid3"></div><div class="seq-label" id="seq-label">Crafting your ticket…</div></div>
+    <div class="flash" id="flash"></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+    <!-- ================= DEMO CONTROLS (not part of the site) ================= -->
+    <div class="demo" id="demo">
+      <button type="button" id="demo-btn" aria-expanded="false">Demo states ▾</button>
+      <div class="panel" id="demo-panel">
+        <h3>Landing state</h3>
+        <button class="s" data-st="open" aria-pressed="true">Open · 37 / 50</button>
+        <button class="s" data-st="almost_full" aria-pressed="false">Almost full · 4 left</button>
+        <button class="s" data-st="full" aria-pressed="false">Server full</button>
+        <button class="s" data-st="not_open" aria-pressed="false">Not open · countdown</button>
+        <button class="s" data-st="closed" aria-pressed="false">Registrations closed</button>
+        <button class="s" data-st="already_in" aria-pressed="false">Already in (returning)</button>
+        <h3>Other</h3>
+        <button class="s" id="d-ticket">Ticket page (sample)</button>
+        <button class="s" id="d-seq">Replay success sequence</button>
+        <button class="s" id="d-poll">Simulate poll: +1 claimed</button>
+        <label><input type="checkbox" id="d-ig" checked /> Pretend Instagram in-app browser</label>
+        <p>Try: fill the form with <code>x@gmail.com</code> (rejected), <code>taken@college.edu.in</code> (duplicate), <code>full@college.edu.in</code> (race lost → full). Any other college email succeeds.</p>
+        <p>Demo only: placeholder event details, illustrative QR, backgrounds are generated stand-ins.</p>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const CAP = 50;
+        let taken = 37;
+        let state = "open";
+        const ticket = { name: "Alex Rao", num: 7, ign: "MuFan_07", ed: "Java", code: "MUC-7KQ2" };
+        const live = (t) => { $("#live").textContent = ""; setTimeout(() => ($("#live").textContent = t), 30); };
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        /* ---------- views ---------- */
+        function show(view) {
+          document.body.classList.remove("first");
+          $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
+          scrollTo({ top: 0, behavior: "instant" });
+          if (view === "ticket") { renderTicket(); $("#ig-banner").classList.toggle("on", $("#d-ig").checked && !igDismissed); }
+        }
+        let igDismissed = false;
+        document.addEventListener("click", (e) => {
+          const g = e.target.closest("[data-go]");
+          if (g) { e.preventDefault(); const v = g.dataset.go; show(v); if (v === "ticket") { $("#t-actions").classList.remove("pre"); } }
+        });
+        $("#ig-x").onclick = () => { igDismissed = true; $("#ig-banner").classList.remove("on"); };
+
+        /* ---------- landing state ---------- */
+        function setState(s) {
+          state = s;
+          const night = s === "full" || s === "closed";
+          document.body.dataset.state = s;
+          document.body.dataset.night = night ? "1" : "0";
+          $("#h1").textContent = night ? (s === "full" ? "Server full." : "Registrations closed.") : "Join the server.";
+          if (s === "almost_full") taken = Math.max(taken, 46);
+          if (s === "open" && taken > 40) taken = 37;
+          if (s === "full") taken = 50;
+          renderBar(true);
+          setMu(night ? "sleepy" : "idle");
+          $$(".demo [data-st]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.st === s)));
+          document.body.classList.remove("show-form");
+          document.body.classList.remove("reg-open");
+          if (s === "already_in") { $("#mini-num").textContent = "PLAYER #" + String(ticket.num).padStart(2, "0"); $("#mini-name").textContent = ticket.name; }
+          show("landing");
+        }
+
+        /* ---------- spots bar ---------- */
+        const bar = $("#bar");
+        for (let i = 0; i < CAP; i++) bar.appendChild(document.createElement("i"));
+        let shown = 0;
+        function label() {
+          const left = CAP - taken;
+          const el = $("#spots-label");
+          if (state === "almost_full") el.innerHTML = "Only <b>" + left + "</b> spots left!";
+          else el.innerHTML = "<b>" + taken + " / " + CAP + "</b> spots claimed";
+          bar.setAttribute("aria-label", taken + " of " + CAP + " spots claimed");
+        }
+        function renderBar(animate) {
+          const segs = [...bar.children];
+          label();
+          if (animate && !reduced) {
+            segs.forEach((s) => s.classList.remove("on"));
+            segs.forEach((s, i) => { if (i < taken) setTimeout(() => s.classList.add("on"), i * 12); });
+          } else segs.forEach((s, i) => s.classList.toggle("on", i < taken));
+          shown = taken;
+        }
+        function claimOne() {
+          if (taken >= CAP) return;
+          const seg = bar.children[taken];
+          taken++;
+          if (state === "open" && CAP - taken <= 10) state = "almost_full", (document.body.dataset.state = "almost_full");
+          seg.classList.add("on", "flash");
+          setTimeout(() => seg.classList.remove("flash"), 260);
+          label();
+          live(CAP - taken + " spots left");
+          if (taken >= CAP) setState("full");
+        }
+        $("#d-poll").onclick = claimOne;
+        // slow background poll that pauses when tab hidden (demo of §9.2)
+        setInterval(() => { if (!document.hidden && state === "open" && Math.random() < 0.18 && taken < 44) claimOne(); }, 9000);
+
+        /* ---------- hero life: Mu, sparkles, chest ---------- */
+        const muImg = $("#mu");
+        let muMode = "idle", muTick = 0;
+        const muFile = { idle0: "mu", idle1: "mu-f1", hop: "mu-f2", cheer: "mu-f3", sleepy: "mu-f4" };
+        function setMu(m) { muMode = m; paintMu(); }
+        function paintMu() {
+          const f = muMode === "sleepy" ? "sleepy" : muMode === "hop" ? "hop" : "idle" + (muTick % 2);
+          muImg.src = "assets/sprites/" + muFile[f] + "@1x.png";
+        }
+        if (!reduced) {
+          setInterval(() => { if (document.hidden) return; muTick++; paintMu(); }, 500);
+          (function hopLoop() {
+            setTimeout(() => {
+              if (!document.hidden && muMode === "idle") {
+                muMode = "hop"; paintMu(); muImg.classList.remove("hop"); void muImg.offsetWidth; muImg.classList.add("hop");
+                setTimeout(() => { if (muMode === "hop") muMode = "idle"; paintMu(); }, 540);
+              }
+              hopLoop();
+            }, 5000 + Math.random() * 3000);
+          })();
+          let sf = 0;
+          setInterval(() => {
+            if (document.hidden) return; sf++;
+            $$(".spark").forEach((s, i) => (s.src = "assets/sprites/" + (((sf + i * 2) % 4) === 0 ? "sparkle" : "sparkle-f" + ((sf + i * 2) % 4)) + "@1x.png"));
+          }, 220);
+        }
+        // chest lid opens (3 step frames) when the badge first scrolls into view
+        const chest = $("#chest");
+        function chestOpen() {
+          if (reduced) { chest.src = "assets/sprites/chest-f2@1x.png"; return; }
+          setTimeout(() => (chest.src = "assets/sprites/chest-f1@1x.png"), 250);
+          setTimeout(() => (chest.src = "assets/sprites/chest-f2@1x.png"), 600);
+        }
+        new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { chestOpen(); o.disconnect(); } }).observe(chest);
+
+        // parallax on the hero background (0.3x) — skipped under reduced motion
+        if (!reduced) {
+          const world = $(".world");
+          addEventListener("scroll", () => { world.style.transform = "translateY(" + Math.round(-scrollY * 0.3) + "px)"; }, { passive: true });
+        }
+
+        /* ---------- countdown ---------- */
+        const dropAt = Date.now() + ((2 * 24 + 5) * 3600 + 14 * 60 + 9) * 1000;
+        function tickCountdown() {
+          let s = Math.max(0, Math.floor((dropAt - Date.now()) / 1000));
+          const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+          const p = (n) => String(n).padStart(2, "0");
+          $("#countdown").innerHTML = [[d, "days"], [h, "hrs"], [m, "min"], [s, "sec"]].map(([n, l]) => "<div><b>" + p(n) + "</b><small>" + l + "</small></div>").join("");
+        }
+        tickCountdown(); setInterval(tickCountdown, 1000);
+
+        /* ---------- CTA ---------- */
+        $("#cta").onclick = () => {
+          const sec = $("#form-section");
+          sec.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          setTimeout(() => $("#name").focus({ preventScroll: true }), reduced ? 0 : 500);
+        };
+        $("#reg-other").onclick = () => { document.body.classList.add("show-form"); $("#form-section").scrollIntoView({ behavior: "smooth" }); };
+
+        /* ---------- validation ---------- */
+        const FREE = /(^|\.)(gmail|googlemail|yahoo|outlook|hotmail|live|icloud|me|proton|protonmail|rediffmail|aol|zoho|yandex|gmx)\.[a-z.]+$/i;
+        const rules = {
+          name(v) {
+            v = v.trim().replace(/\s+/g, " ");
+            if (v.length < 2) return "Enter your name (at least 2 letters).";
+            if (v.length > 60) return "That name is too long (60 characters max).";
+            if (!/^[\p{L}][\p{L} .'-]*$/u.test(v)) return "Use letters, spaces and . ' - only.";
+          },
+          phone(v) {
+            const d = v.replace(/[\s-]/g, "");
+            if (!d) return "Enter your WhatsApp number.";
+            if ($("#cc").value === "+91") { if (!/^[6-9]\d{9}$/.test(d)) return "Enter a 10-digit Indian mobile number."; }
+            else if (!/^\d{6,14}$/.test(d)) return "Enter a valid mobile number.";
+          },
+          email(v) {
+            v = v.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Enter a valid email address.";
+            if (FREE.test(v.split("@")[1])) return "Use your official college email.";
+          },
+          mc(v) {
+            v = v.trim();
+            if (!v) return;
+            const java = $('input[name="ed"]:checked').value === "Java";
+            if (java && !/^[A-Za-z0-9_]{3,16}$/.test(v)) return "Java names are 3–16 letters, numbers or underscores.";
+            if (!java && !/^(?=.{3,16}$)[A-Za-z0-9]+( ?[A-Za-z0-9]+)*$/.test(v)) return "Bedrock names are 3–16 letters, numbers, single spaces.";
+          },
+        };
+        const ids = { name: ["name", "name-m", "f-name"], phone: ["phone-n", "phone-m", "f-phone"], email: ["email", "email-m", "f-email"], mc: ["mc", "mc-m", "f-mc"] };
+        const hint = { phone: "We'll add you to the event WhatsApp group." };
+        const touched = {};
+        function check(k, quiet) {
+          const [i, m, f] = ids[k];
+          const input = $("#" + i), fld = $("#" + f), msg = $("#" + m);
+          const err = rules[k](input.value);
+          fld.classList.toggle("err", !!err);
+          input.setAttribute("aria-invalid", err ? "true" : "false");
+          msg.className = "msg" + (err ? " e" : hint[k] ? " h" : "");
+          msg.textContent = err || hint[k] || "";
+          const ok = !err && input.value.trim() !== "" && k !== "mc" || (k === "mc" && !err && input.value.trim() !== "");
+          fld.classList.toggle("ok", ok);
+          if (err && !quiet) { fld.classList.remove("shake"); void fld.offsetWidth; if (!reduced) fld.classList.add("shake"); }
+          return !err;
+        }
+        Object.entries(ids).forEach(([k, [i]]) => {
+          const el = $("#" + i);
+          el.addEventListener("blur", () => { touched[k] = true; check(k); });
+          el.addEventListener("input", () => { if (touched[k]) check(k, true); });
+          el.addEventListener("focus", () => setTimeout(() => el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }), 250));
+        });
+        $("#cc").addEventListener("change", () => touched.phone && check("phone", true));
+        $$('input[name="ed"]').forEach((r) => r.addEventListener("change", () => touched.mc && check("mc", true)));
+        $("#terms").addEventListener("change", () => { $("#f-terms").classList.remove("err"); $("#terms-m").textContent = ""; });
+
+        /* ---------- terms sheet ---------- */
+        const sheet = $("#sheet"), scrim = $("#scrim");
+        let lastFocus = null;
+        function openSheet(scrollTo10) {
+          lastFocus = document.activeElement;
+          scrim.classList.add("open"); sheet.classList.add("open");
+          $("#terms-10").classList.toggle("hl", !!scrollTo10);
+          setTimeout(() => { sheet.focus(); if (scrollTo10) $("#terms-10").scrollIntoView({ block: "start" }); else $("#sheet-body").scrollTop = 0; }, 60);
+        }
+        function closeSheet() { scrim.classList.remove("open"); sheet.classList.remove("open"); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
+        $("#open-terms").onclick = () => openSheet(false);
+        $("#foot-terms").onclick = () => openSheet(false);
+        $("#foot-priv").onclick = () => { openSheet(false); setTimeout(() => $$("#sheet-body h3").find((h) => h.textContent.startsWith("9.")).scrollIntoView({ block: "start" }), 120); };
+        $("#prize-rules").onclick = () => openSheet(true);
+        $("#sheet-x").onclick = closeSheet; scrim.onclick = closeSheet;
+        $("#agree").onclick = () => { $("#terms").checked = true; $("#terms").dispatchEvent(new Event("change")); closeSheet(); };
+        addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
+          if (e.key === "Tab" && sheet.classList.contains("open")) {
+            const f = $$("button, [tabindex]", sheet).filter((x) => x.offsetParent !== null);
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+
+        /* ---------- toast ---------- */
+        let toastT;
+        function toast(msg, ms = 4000) { $("#toast-t").textContent = msg; $("#toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("#toast").classList.remove("show"), ms); }
+
+        /* ---------- submit ---------- */
+        const loader = $("#loader");
+        let ld;
+        function loading(on) {
+          const b = $("#submit");
+          b.disabled = on; b.classList.toggle("loading", on);
+          clearInterval(ld);
+          if (on) { let i = 0; ld = setInterval(() => { i = (i + 1) % 3; loader.src = "assets/sprites/loading" + (i ? "-f" + i : "") + "@1x.png"; }, 160); }
+        }
+        const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+        const rcode = () => "MUC-" + Array.from({ length: 4 }, () => CROCKFORD[Math.floor(Math.random() * 32)]).join("");
+        $("#form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if ($("#submit").disabled) return;
+          Object.keys(ids).forEach((k) => (touched[k] = true));
+          const results = Object.keys(ids).map((k) => [k, check(k)]);
+          const termsOk = $("#terms").checked;
+          if (!termsOk) { $("#f-terms").classList.add("err"); $("#terms-m").textContent = "Tick the box to agree to the Terms & Conditions."; }
+          const bad = results.find(([, ok]) => !ok);
+          if (bad || !termsOk) {
+            const target = bad ? $("#" + ids[bad[0]][0]) : $("#terms");
+            target.focus();
+            live("Please fix the highlighted fields.");
+            return;
+          }
+          loading(true);
+          await sleep(900);
+          const email = $("#email").value.trim().toLowerCase();
+          loading(false);
+          if (email.startsWith("taken@")) {
+            const f = $("#f-email"); f.classList.add("err");
+            $("#email-m").className = "msg e";
+            $("#email-m").innerHTML = 'This email is already registered. <a href="#" data-go="find">Find my ticket</a>';
+            $("#email").focus(); return;
+          }
+          if (email.startsWith("full@")) { setState("full"); toast("So close! The last spot was just taken."); return; }
+          // success
+          const name = $("#name").value.trim().replace(/\s+/g, " ");
+          ticket.name = name; ticket.num = Math.min(CAP, taken + 1); ticket.code = rcode();
+          ticket.ign = $("#mc").value.trim(); ticket.ed = $('input[name="ed"]:checked').value;
+          claimLocal();
+          success();
+        });
+        function claimLocal() { if (taken < CAP) { taken++; label(); renderBarQuiet(); } }
+        function renderBarQuiet() { [...bar.children].forEach((s, i) => s.classList.toggle("on", i < taken)); }
+
+        /* ---------- ticket ---------- */
+        function renderTicket() {
+          const n = String(ticket.num).padStart(2, "0");
+          $("#tk-num").innerHTML = "PLAYER #" + n + " <small>/ 50</small>";
+          $("#tk-name").textContent = ticket.name;
+          $("#tk-code").textContent = ticket.code;
+          $("#tk-ign-row").style.display = ticket.ign ? "" : "none";
+          $("#tk-ign").textContent = ticket.ign; $("#tk-ed").textContent = ticket.ed.toUpperCase();
+          const first = ticket.name.split(" ")[0];
+          $("#t-title").textContent = "You're in, " + first + "!";
+          $("#ticket").setAttribute("aria-label", "MuCraft entry ticket for " + ticket.name + ", player number " + ticket.num + " of 50");
+          fitPerf();
+        }
+        // The perforation (and the notches cut into both edges) sit exactly where the paper section ends.
+        function fitPerf() {
+          const t = $("#ticket"), stub = $(".t-stub", t);
+          if (stub.offsetParent) t.style.setProperty("--p", stub.offsetTop + "px");
+        }
+        addEventListener("resize", fitPerf);
+        document.fonts && document.fonts.ready.then(fitPerf);
+
+        /* ---------- success sequence (SPEC §9.4) ---------- */
+        const grid = $("#grid3");
+        const blocks = ["grass-top", "dirt", "mu-ore", "planks", "stone", "mu-ore", "dirt", "grass-top", "planks"];
+        let skip = false, running = false;
+        function buildGrid() {
+          grid.innerHTML = "";
+          blocks.forEach((b) => { const s = document.createElement("div"); s.className = "s"; s.innerHTML = '<img class="px" src="assets/sprites/' + b + '@1x.png" width="48" height="48" alt="">'; grid.appendChild(s); });
+        }
+        async function success() {
+          if (running) return; running = true; skip = false;
+          const form = $("#form"); const phone = $("#phone");
+          const wait = async (ms) => { if (skip) return; await sleep(ms); };
+          if (reduced) { show("ticket"); $("#ticket").classList.add("stamped"); $("#t-actions").classList.remove("pre"); toast("Spot secured! You're player #" + ticket.num + ". Good luck for the ₹10,000!"); live("Registration complete. Your ticket number is " + ticket.num); $("#save-btn").focus(); running = false; return; }
+          buildGrid();
+          $("#seq").onclick = () => { skip = true; };
+          form.classList.add("form-out");                                 // 0ms
+          $("#seq").classList.add("on");
+          $("#t-actions").classList.add("pre"); $("#ticket").classList.remove("stamped");
+          await wait(150);
+          $$("#grid3 img").forEach((im, i) => setTimeout(() => !skip && im.classList.add("drop"), i * 60));   // 150ms
+          await wait(650);
+          if (!skip) { $("#flash").classList.add("on"); await sleep(90); }             // 800ms flash
+          form.classList.remove("form-out");
+          $("#seq").classList.remove("on");
+          show("ticket");
+          const tk = $("#ticket"); tk.classList.remove("rise"); void tk.offsetWidth; tk.classList.add("rise");
+          setTimeout(() => $("#flash").classList.remove("on"), 60);
+          await wait(260);                                                // ~1100ms
+          tk.classList.add("stamped"); phone.classList.remove("shake"); void phone.offsetWidth; phone.classList.add("shake");
+          confetti();
+          await wait(200);                                                // ~1300ms
+          toast("Spot secured! You're player #" + ticket.num + ". Good luck for the ₹10,000!");
+          await wait(300);                                                // ~1600ms
+          const act = $("#t-actions"); act.classList.remove("pre"); act.classList.add("in");
+          live("Registration complete. Your ticket number is " + ticket.num);
+          $("#save-btn").focus({ preventScroll: true });
+          setTimeout(() => act.classList.remove("in"), 400);
+          running = false;
+        }
+        $("#d-seq").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 38, ign: "MuFan_07", ed: "Java", code: rcode() }); $("#demo").classList.remove("open"); show("landing"); setTimeout(success, 60); };
+        $("#d-ticket").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 7, ign: "MuFan_07", ed: "Java", code: "MUC-7KQ2" }); $("#demo").classList.remove("open"); show("ticket"); const t = $("#ticket"); t.classList.add("stamped"); $("#t-actions").classList.remove("pre"); };
+
+        /* ---------- confetti (pixel squares, gravity, 1.2s) ---------- */
+        function confetti() {
+          const cv = $("#confetti"), ctx = cv.getContext("2d");
+          cv.width = innerWidth; cv.height = innerHeight; ctx.imageSmoothingEnabled = false;
+          const cols = ["#FF5FA2", "#FFC933", "#5DBB3F", "#7EC8F2", "#FFF6E0"];
+          const ps = Array.from({ length: 40 }, () => {
+            const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 6 + Math.random() * 9;
+            return { x: innerWidth / 2, y: innerHeight * 0.52, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 4 + Math.floor(Math.random() * 2) * 2, c: cols[Math.floor(Math.random() * 5)] };
+          });
+          const t0 = performance.now();
+          (function f(t) {
+            const k = (t - t0) / 1200;
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            if (k >= 1) return;
+            ps.forEach((p) => { p.vy += 0.45; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; ctx.globalAlpha = 1 - Math.max(0, k - 0.7) / 0.3; ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x / 4) * 4, Math.round(p.y / 4) * 4, p.s, p.s); });
+            requestAnimationFrame(f);
+          })(t0);
+        }
+
+        /* ---------- ticket actions (demo stubs; real site shares/downloads the 1080×1920 PNG) ---------- */
+        $("#save-btn").onclick = () => toast("Demo: the real site opens the share sheet → Save Image (or downloads the PNG).", 4500);
+        $("#story-btn").onclick = () => toast("Demo: the real site shares the ticket image to your story.", 4000);
+        $("#copy-btn").onclick = async () => { try { await navigator.clipboard.writeText(location.href); } catch (_) {} toast("Ticket link copied."); };
+
+        /* ---------- find view ---------- */
+        $("#find-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = rules.email($("#fe").value) === undefined && /^[6-9]\d{9}$/.test($("#fp").value.replace(/\D/g, "").slice(-10));
+          if (!ok) { $("#find-m").textContent = "We couldn't find a ticket with those details."; return; }
+          $("#find-m").textContent = ""; Object.assign(ticket, { name: "Alex Rao", num: 7 }); show("ticket"); $("#ticket").classList.add("stamped"); $("#t-actions").classList.remove("pre");
+        });
+
+        /* ---------- demo panel ---------- */
+        const demo = $("#demo");
+        $("#demo-btn").onclick = () => { demo.classList.toggle("open"); $("#demo-btn").setAttribute("aria-expanded", demo.classList.contains("open")); };
+        $$(".demo [data-st]").forEach((b) => (b.onclick = () => { setState(b.dataset.st); }));
+        $("#d-ig").onchange = () => { $("#ig-banner").classList.toggle("on", $("#d-ig").checked && !igDismissed); };
+
+        // init
+        renderBar(true); setState("open");
+        (function fromHash() {
+          const k = location.hash.slice(1);
+          if (["open", "almost_full", "full", "not_open", "closed", "already_in"].includes(k)) setState(k);
+          else if (k === "ticket") { show("ticket"); $("#ticket").classList.add("stamped"); $("#t-actions").classList.remove("pre"); }
+          else if (k === "find") show("find");
+          else if (k === "success") setTimeout(() => $("#d-seq").click(), 200);
+        })();
+        setTimeout(() => document.body.classList.remove("first"), 400);
+      })();
+    </script>
+  </body>
+</html>

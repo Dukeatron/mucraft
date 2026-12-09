@@ -1,0 +1,9 @@
+node_modules
+.next
+pnpm-lock.yaml
+public/sprites
+src/generated
+specs
+.claude
+.agents
+art/bg
