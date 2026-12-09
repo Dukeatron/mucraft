@@ -38,6 +38,15 @@ export const sparkle: SpriteDef = defFromCanvases(
   { fps: 6 },
 );
 
+/** End-sky star: 5x5, twinkles between two frames. */
+export const star: SpriteDef = defFromCanvases(
+  [
+    bitmap(["00000", "00000", "00100", "00000", "00000"], "#E9DCFF"),
+    bitmap(["00000", "00100", "01110", "00100", "00000"], "#E9DCFF"),
+  ],
+  { fps: 2 },
+);
+
 /** Cloud: 24x10 */
 const cloud = new Canvas(24, 10);
 cloud.paint(
@@ -58,8 +67,8 @@ export const cloudSprite: SpriteDef = defFromCanvases([cloud], { fps: 0 });
 function box(checked: boolean) {
   const cv = new Canvas(12, 12);
   cv.rect(0, 0, 12, 12, C.ink);
-  cv.rect(2, 2, 8, 8, checked ? C.mu : C.paper);
-  cv.rect(2, 2, 8, 1, checked ? C.muLt : "#D9CFB4");
+  cv.rect(2, 2, 8, 8, checked ? C.portal : C.paper);
+  cv.rect(2, 2, 8, 1, checked ? C.portalLt : "#D9CFB4");
   if (checked) {
     for (const [x, y] of [
       [3, 6],

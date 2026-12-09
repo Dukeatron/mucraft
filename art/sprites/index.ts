@@ -7,6 +7,7 @@ import { blocks } from "./blocks";
 import {
   rupee,
   sparkle,
+  star,
   cloudSprite,
   checkbox,
   tick,
@@ -22,6 +23,7 @@ export const registry: Record<string, SpriteDef> = {
   chest,
   rupee,
   sparkle,
+  star,
   cloud: cloudSprite,
   checkbox,
   tick,

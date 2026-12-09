@@ -25,8 +25,8 @@ Arrival from an Instagram bio link, mostly on mid-range Android and iPhones, oft
 ## Capabilities and Constraints
 
 - Capacity is fixed at 50, race-proof, with ticket numbers 1–50 reused when a registration is cancelled.
-- Form: name, WhatsApp number (E.164, unique), official college email (unique; domain allow-list or free-mail blocklist), optional Minecraft username with edition (Java/Bedrock), terms acceptance; Turnstile and honeypot against bots.
-- Routes: landing + form, ticket view and saveable 1080×1920 PNG, lost-ticket lookup, QR verification page, terms/privacy, admin.
+- Form: name, WhatsApp number (E.164, unique), official college email (unique; domain allow-list or free-mail blocklist), optional Minecraft **Java** username (the event is Java-only; no edition picker), terms acceptance; Turnstile and honeypot against bots.
+- Routes: landing (Overworld), details form (Nether), ticket (End), ticket view and saveable 1080×1920 PNG, lost-ticket lookup, QR verification page, terms/privacy, admin.
 - Prize amount is ₹10,000 (Indian number format; the ₹ glyph must never fall back to a system font).
 - Legal: not an official Minecraft event; all art must be original (no Mojang/Minecraft textures, logo, font, mobs or UI); footer disclaimer verbatim. "Minecraft" must not appear in the page title or logo; "MuCraft" is the brand.
 - No phone number or email may ever appear on the ticket, in URLs, logs or analytics.
@@ -34,7 +34,7 @@ Arrival from an Instagram bio link, mostly on mid-range Android and iPhones, oft
 
 ## Brand Commitments
 
-The name is "MuCraft" with Instagram handle `@mucraft.official`. No pre-existing logo, colours or fonts are binding: the original pixel wordmark and the pink "Mu" accent are the provisional working identity and may be replaced if the organizers supply a brand.
+The name is "MuCraft" with Instagram handle `@mucraft.official`. No pre-existing logo, colours or fonts are binding: the original pixel wordmark and the pink "Mu" mascot are the provisional working identity; the interactive accent (buttons, focus, checked states) is a textured nether-portal purple and may be replaced if the organizers supply a brand.
 
 ## Evidence on Hand
 
@@ -51,3 +51,14 @@ None. There are no testimonials, past-event photos, attendance numbers or press,
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA. Visible labels on every control (no placeholder-only), 16px+ inputs, 44×44 tap targets, `prefers-reduced-motion` and `prefers-contrast: more` respected, pixel display font never used for body, error or legal text, screen-reader announcements for errors, spots count changes and success.
+
+## Decisions since SPEC1
+
+These supersede the spec where they conflict (2026-12-09):
+
+1. Java-only event: the Minecraft username field has no Java/Bedrock picker and validates Java names only; no `edition` column.
+2. No Unsplash or photo backgrounds: all backdrops are original pixel art from the sprite pipeline (tiled textures + CSS bands). `scripts/pixelate-bg.ts`, `art/bg`, `public/bg` and `UNSPLASH_ACCESS_KEY` are removed.
+3. Primary buttons are nether-portal purple with the animated `portal` sprite as their face texture (cream text, ink shadow). Pink is reserved for Mu and the wordmark.
+4. One dimension per page: landing = Overworld (sky, grass, island), details form = Nether (red sky, netherrack, blackstone cards), confirmation ticket and lost-ticket lookup = End (violet-black sky, stars, end stone). The form is its own page, reached from "Claim your spot".
+5. Headings take their colour and shadow from the page theme; never ink text with a white offset shadow on a mid or dark background.
+6. Custom checkboxes: the sprite never intercepts pointer events, and the whole 44×44 target is a label for the input.

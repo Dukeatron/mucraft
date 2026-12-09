@@ -59,9 +59,13 @@
         --paper: #fff6e0;
         --paper-dk: #e6d8b4;
         --slot: #f2e8cc;
-        --mu: #ff5fa2;
-        --mu-dk: #c93c7c;
-        --mu-lt: #ff9cc7;
+        /* Interactive accent: nether-portal purple (Mu's pink lives only in the sprites). */
+        --accent: #8a3ee0;
+        --accent-dk: #4a1590;
+        --accent-lt: #c58bff;
+        --portal: #561ca0;
+        --portal-lt: #9256e8;
+        --portal-dk: #2a0b4f;
         --gold: #ffc933;
         --gold-dk: #c98a12;
         --gold-lt: #ffe680;
@@ -70,6 +74,53 @@
         --display: "Silkscreen", "Atkinson Hyperlegible", system-ui, sans-serif;
         --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         --safe-b: env(safe-area-inset-bottom, 0px);
+
+        /* ---- Dimension tokens (Overworld defaults). Pages switch body[data-dim]. ---- */
+        --title: var(--ink);
+        --title-shadow: rgba(27, 26, 36, 0.22);
+        --on-bg: var(--ink);
+        --card: var(--paper);
+        --card-ink: var(--ink);
+        --card-hi: #fff;
+        --card-lo: var(--paper-dk);
+        --muted: #4b4658;
+        --err: var(--red);
+        --strip: linear-gradient(var(--grass) 0 8px, var(--grass-dk) 8px 12px, var(--dirt) 12px);
+        --ground: linear-gradient(var(--grass) 0 24px, var(--grass-dk) 24px 32px, var(--dirt) 32px);
+        --sky: linear-gradient(var(--sky-1) 0 25%, var(--sky-2) 25% 50%, var(--sky-3) 50% 75%, var(--sky-4) 75%);
+        --base: var(--sky-4);
+      }
+      /* Nether: the details form. Red cave sky, netherrack floor over a lava seam, blackstone cards. */
+      body[data-dim="nether"] {
+        --title: var(--paper);
+        --title-shadow: #1a0606;
+        --on-bg: var(--paper);
+        --card: #221e28;
+        --card-ink: var(--paper);
+        --card-hi: #3a3442;
+        --card-lo: #141118;
+        --muted: #d9d0e4;
+        --err: #ff9b8f;
+        --strip: linear-gradient(#ffb33a 0 4px, #e8641a 4px 8px, #6e2323 8px);
+        --ground: linear-gradient(#ffb33a 0 6px, #e8641a 6px 14px, transparent 14px), url("assets/sprites/netherrack@1x.png") 0 14px / 64px 64px repeat;
+        --sky: linear-gradient(#1f0707 0 25%, #300b0b 25% 50%, #441010 50% 75%, #5a1612 75%);
+        --base: #5a1612;
+      }
+      /* End: the confirmation ticket + lost-ticket lookup. Violet-black void, stars, end stone. */
+      body[data-dim="end"] {
+        --title: #f4f1c6;
+        --title-shadow: var(--portal-dk);
+        --on-bg: var(--paper);
+        --card: #1a1230;
+        --card-ink: var(--paper);
+        --card-hi: #2e2250;
+        --card-lo: #0c0716;
+        --muted: #d6cbea;
+        --err: #ff9b8f;
+        --strip: linear-gradient(#f4f1c6 0 4px, #d4cf8c 4px 8px, #b5af6e 8px);
+        --ground: linear-gradient(#f4f1c6 0 4px, transparent 4px), url("assets/sprites/end-stone@1x.png") 0 4px / 64px 64px repeat;
+        --sky: linear-gradient(#08060f 0 25%, #0d0a1a 25% 50%, #140f26 50% 75%, #1c1534 75%);
+        --base: #1c1534;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -80,35 +131,31 @@
         font-size: 17px;
         line-height: 1.45;
         color: var(--ink);
-        background: var(--sky-1);
+        background: var(--base);
         min-height: 100dvh;
         overflow-x: hidden;
       }
-      ::selection { background: var(--mu); color: var(--ink); }
+      ::selection { background: var(--accent-lt); color: var(--ink); }
       img.px { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; display: block; flex-shrink: 0; }
       button, input, select { font: inherit; color: inherit; }
       a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-      :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--mu); }
+      :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--accent-lt); }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
       /* ---------- Desktop backdrop: pixel landscape behind a phone-width column ---------- */
       .world {
         position: fixed; inset: 0; z-index: -1;
-        background:
-          linear-gradient(var(--sky-1) 0 25%, var(--sky-2) 25% 50%, var(--sky-3) 50% 75%, var(--sky-4) 75%);
+        background: var(--sky);
       }
-      .world::before {
-        content: ""; position: absolute; inset: 0;
-        background: url("assets/bg/sunrise-860.webp") center bottom / cover no-repeat;
-        image-rendering: pixelated; opacity: 0.3;
-      }
+      /* No photos: every backdrop is pixel art (bands + tiled sprite textures). */
+      .world::before { content: ""; position: absolute; inset: 0; image-rendering: pixelated; }
+      body[data-dim="nether"] .world::before { background: url("assets/sprites/netherrack@1x.png") 0 0 / 64px 64px repeat; opacity: 0.16; }
+      body[data-dim="end"] .world::before, body[data-night="1"][data-dim="overworld"] .world::before { background: var(--stars, none) 0 0 / 240px 240px repeat; opacity: 0.65; }
       .world::after {
         content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16vh;
-        background:
-          linear-gradient(var(--grass) 0 24px, var(--grass-dk) 24px 32px, var(--dirt) 32px);
+        background: var(--ground); image-rendering: pixelated;
       }
-      body[data-night="1"] .world { background: linear-gradient(#0b1030 0 25%, #17214f 25% 50%, #2b3a7a 50% 75%, #3e4f9a 75%); }
-      body[data-night="1"] .world::before { background-image: url("assets/bg/night-860.webp"); opacity: 0.8; }
+      body[data-night="1"][data-dim="overworld"] { --sky: linear-gradient(#0b1030 0 25%, #17214f 25% 50%, #2b3a7a 50% 75%, #3e4f9a 75%); --base: #3e4f9a; }
 
       .phone {
         position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 100dvh;
@@ -125,20 +172,23 @@
           0 8px 0 0 var(--ink);
       }
       .card {
-        position: relative; background: var(--paper); margin: 0 16px;
-        padding: 20px 16px 20px; color: var(--ink);
+        position: relative; background: var(--card); margin: 0 16px;
+        padding: 20px 16px 20px; color: var(--card-ink);
       }
       .card.px-box { box-shadow:
           0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
-          0 12px 0 0 var(--ink), inset 0 4px 0 0 #fff, inset 0 -4px 0 0 var(--paper-dk); }
+          0 12px 0 0 var(--ink), inset 0 4px 0 0 var(--card-hi), inset 0 -4px 0 0 var(--card-lo); }
       .h-display { font-family: var(--display); font-weight: 700; letter-spacing: 0; line-height: 1.05; margin: 0; }
 
       .btn {
-        --face: var(--mu); --lt: var(--mu-lt); --dk: var(--mu-dk);
+        --face: var(--portal); --lt: var(--portal-lt); --dk: var(--portal-dk);
+        --tex: url("assets/sprites/portal@1x.png");
         position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
         width: 100%; min-height: 56px; padding: 12px 20px; border: 0; cursor: pointer;
-        font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--ink);
-        background: var(--face); text-decoration: none;
+        font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--paper);
+        text-shadow: 2px 2px 0 var(--portal-dk), 0 2px 0 var(--portal-dk);
+        background: var(--tex) 0 0 / 64px 64px repeat, var(--face); image-rendering: pixelated; text-decoration: none;
+        animation: swirl 6s steps(16) infinite;
         box-shadow:
           inset 4px 4px 0 0 var(--lt), inset -4px -4px 0 0 var(--dk),
           0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
@@ -153,10 +203,12 @@
           0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
           0 4px 0 0 var(--ink);
       }
-      .btn:disabled { --face: #b9b3c4; --lt: #d6d1de; --dk: #8f899b; cursor: not-allowed; color: #4b4658; }
-      .btn.alt { --face: var(--paper); --lt: #fff; --dk: var(--paper-dk); }
+      /* The portal swirl drifts one sprite-pixel (4px) per step: the texture tiles seamlessly. */
+      @keyframes swirl { to { background-position: 64px 64px, 0 0; } }
+      .btn:disabled { --face: #b9b3c4; --lt: #d6d1de; --dk: #8f899b; --tex: none; cursor: not-allowed; color: #4b4658; text-shadow: none; animation: none; }
+      .btn.alt { --face: var(--paper); --lt: #fff; --dk: var(--paper-dk); --tex: none; color: var(--ink); text-shadow: none; animation: none; }
       .btn.sm { min-height: 44px; font-family: var(--body); font-size: 17px; padding: 8px 14px; }
-      .btn.gold { --face: var(--gold); --lt: var(--gold-lt); --dk: var(--gold-dk); }
+      .btn.gold { --face: var(--gold); --lt: var(--gold-lt); --dk: var(--gold-dk); --tex: none; color: var(--ink); text-shadow: none; animation: none; }
 
       /* Rupee: the display font has no U+20B9, so draw it from the sprite (SPEC §5.2 #16). */
       .rupee {
@@ -193,8 +245,8 @@
       .spark { position: absolute; width: 10px; height: 10px; z-index: 4; }
       .h1 {
         font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1;
-        margin: 6px 0 14px; color: var(--ink);
-        text-shadow: 3px 3px 0 #fff;
+        margin: 6px 0 14px; color: var(--title);
+        text-shadow: 3px 3px 0 var(--title-shadow);
       }
       .prize-badge {
         position: relative; display: inline-flex; align-items: center; gap: 10px; overflow: hidden;
@@ -219,10 +271,10 @@
         background: var(--ink); box-shadow: 0 0 0 0 transparent;
       }
       .bar i { display: block; height: 14px; background: #3d3a52; }
-      .bar i.on { background: var(--mu); box-shadow: inset 0 3px 0 0 var(--mu-lt); }
+      .bar i.on { background: var(--accent); box-shadow: inset 0 3px 0 0 var(--accent-lt); }
       .bar i.flash { background: #fff !important; }
       body[data-state="almost_full"] .bar { animation: glow 2s steps(6) infinite; }
-      @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--mu), 0 0 0 8px var(--ink); } }
+      @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--accent), 0 0 0 8px var(--ink); } }
       .spots-label { margin: 10px 0 0; font-weight: 700; font-size: 16px; }
       .spots-label b { font-family: var(--display); font-weight: 700; font-size: 24px; }
 
@@ -240,7 +292,7 @@
       .form-card h2 { font-size: 24px; margin-bottom: 16px; text-wrap: balance; }
       .field { margin: 0 0 18px; position: relative; }
       .field label, .field .lbl { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
-      .field .opt { font-weight: 400; opacity: 0.8; }
+      .field .opt { font-weight: 400; color: var(--muted); }
       .slot {
         display: block; width: 100%; height: 52px; padding: 0 44px 0 14px; border: 0; border-radius: 0;
         font-size: 17px; /* >=16px: stops iOS zoom-on-focus */ background: var(--slot); color: var(--ink);
@@ -251,40 +303,30 @@
       .slot::placeholder { color: #6b6477; }
       .slot:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px;
         box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
-          inset 3px 3px 0 0 #cbbd94, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--mu); }
-      .field.err .slot { box-shadow: 0 -2px 0 0 var(--red), 0 2px 0 0 var(--red), -2px 0 0 0 var(--red), 2px 0 0 0 var(--red),
+          inset 3px 3px 0 0 #cbbd94, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--accent-lt); }
+      .field.err .slot { box-shadow: 0 -2px 0 0 var(--err), 0 2px 0 0 var(--err), -2px 0 0 0 var(--err), 2px 0 0 0 var(--err),
           inset 3px 3px 0 0 #e9b9b4, inset -3px -3px 0 0 #fff; background: #fff1ee; }
-      .field.err .slot:focus-visible { box-shadow: 0 -2px 0 0 var(--red), 0 2px 0 0 var(--red), -2px 0 0 0 var(--red), 2px 0 0 0 var(--red),
-          inset 3px 3px 0 0 #e9b9b4, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--mu); }
+      .field.err .slot:focus-visible { box-shadow: 0 -2px 0 0 var(--err), 0 2px 0 0 var(--err), -2px 0 0 0 var(--err), 2px 0 0 0 var(--err),
+          inset 3px 3px 0 0 #e9b9b4, inset -3px -3px 0 0 #fff, 0 0 0 5px var(--accent-lt); }
       .field.shake { animation: shake 240ms steps(6); }
       @keyframes shake { 0%,100% { transform: translateX(0); } 17% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 83% { transform: translateX(-4px); } }
       .msg { margin: 8px 0 0; font-size: 15px; min-height: 0; }
-      .msg.e { color: var(--red); font-weight: 700; }
-      .msg.h { color: #4b4658; }
+      .msg.e { color: var(--err); font-weight: 700; }
+      .msg.h { color: var(--muted); }
       .tickmark { position: absolute; right: 14px; top: 40px; width: 16px; height: 16px; opacity: 0; transform: scale(0); pointer-events: none; }
       .field.ok .tickmark { opacity: 1; animation: pop 220ms steps(4) forwards; }
       @keyframes pop { 0% { transform: scale(0); } 60% { transform: scale(1.4); } 100% { transform: scale(1); } }
       .phone-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }
       .phone-row select.slot { padding: 0 8px 0 12px; background-image: none; }
-      .seg { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 12px; }
-      .seg label { margin: 0; }
-      .seg input { position: absolute; opacity: 0; pointer-events: none; }
-      .seg span {
-        display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 112px; padding: 0 14px;
-        font-family: var(--display); font-weight: 700; font-size: 16px; background: var(--slot); cursor: pointer;
-        box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
-      }
-      .seg input:checked + span { background: var(--mu); box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), inset 3px 3px 0 0 var(--mu-lt), inset -3px -3px 0 0 var(--mu-dk); }
-      .seg input:focus-visible + span { outline: 4px solid var(--ink); outline-offset: 3px; }
-      .terms-row { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 18px; }
-      .cb { position: relative; width: 44px; height: 44px; flex-shrink: 0; margin: -4px 0 0 -8px; }
+      .terms-row { display: flex; align-items: flex-start; gap: 4px; margin: 4px 0 18px; }
+      .cb { position: relative; display: block; width: 44px; height: 44px; flex-shrink: 0; margin: -10px 0 0 -10px; cursor: pointer; }
       .cb input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
-      .cb i { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; background: url("assets/sprites/checkbox@1x.png") 0 0 / 24px 24px; image-rendering: pixelated; }
+      .cb i { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; pointer-events: none; background: url("assets/sprites/checkbox@1x.png") 0 0 / 24px 24px; image-rendering: pixelated; }
       .cb input:checked + i { background-image: url("assets/sprites/checkbox-f1@1x.png"); }
-      .cb input:focus-visible + i { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--mu); }
-      .terms-row.err .cb i { filter: drop-shadow(2px 0 0 var(--red)) drop-shadow(-2px 0 0 var(--red)); }
-      .terms-row .t { padding-top: 6px; font-size: 16px; }
-      .submit-wrap { position: sticky; bottom: 0; z-index: 8; padding: 12px 0 calc(12px + var(--safe-b)); margin: 0 -16px -20px; padding-left: 16px; padding-right: 16px; background: linear-gradient(to bottom, rgba(255,246,224,0), var(--paper) 22%); }
+      .cb input:focus-visible + i { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--accent-lt); }
+      .terms-row.err .cb i { filter: drop-shadow(2px 0 0 var(--err)) drop-shadow(-2px 0 0 var(--err)); }
+      .terms-row .t { padding-top: 0; font-size: 16px; line-height: 24px; }
+      .submit-wrap { position: sticky; bottom: 0; z-index: 8; padding: 12px 0 calc(12px + var(--safe-b)); margin: 0 -16px -20px; padding-left: 16px; padding-right: 16px; background: linear-gradient(to bottom, transparent, var(--card) 22%); }
       .btn .load { display: none; }
       .btn.loading .txt { display: none; }
       .btn.loading .load { display: block; }
@@ -299,14 +341,12 @@
       body[data-state="already_in"] [data-only~="already_in"] { display: revert; }
       body[data-state="open"] [data-only~="open"].flex, body[data-state="almost_full"] [data-only~="almost_full"].flex,
       body[data-state="full"] [data-only~="full"].flex, body[data-state="closed"] [data-only~="closed"].flex { display: flex; }
-      body.reg-open [data-only~="reg"] { display: block; }
-      body[data-state="already_in"].show-form [data-only~="reg"] { display: block; }
       body[data-state="already_in"] .hero .cta-wrap { display: none; }
 
       .countdown { display: flex; justify-content: center; gap: 8px; margin: 4px 0 14px; }
       .countdown div { background: var(--ink); color: var(--paper); min-width: 64px; padding: 8px 6px 6px; box-shadow: 0 4px 0 0 var(--ink-2), 0 -4px 0 0 var(--ink), 4px 0 0 0 var(--ink), -4px 0 0 0 var(--ink); }
       .countdown b { display: block; font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
-      .countdown small { font-size: 13px; font-weight: 700; color: var(--mu-lt); }
+      .countdown small { font-size: 13px; font-weight: 700; color: var(--accent-lt); }
       .notice { text-align: center; }
       .notice h2 { font-size: 32px; margin: 6px 0 8px; }
       .notice p { margin: 6px 0; }
@@ -319,12 +359,12 @@
       .in-card { text-align: center; }
       .in-card h2 { font-size: 32px; margin-bottom: 14px; }
       .mini-ticket { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--ink); color: var(--paper); padding: 10px 12px; margin: 0 4px 16px; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink); }
-      .mini-ticket b { display: block; font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--mu); line-height: 1.1; }
+      .mini-ticket b { display: block; font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--accent-lt); line-height: 1.1; }
       .mini-ticket span { font-size: 14px; }
 
       /* ---------- Footer ---------- */
       footer { padding: 36px 16px calc(40px + var(--safe-b)); margin-top: 28px; background: var(--ink); color: var(--paper); text-align: center; position: relative; }
-      footer::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; background: linear-gradient(var(--grass) 0 8px, var(--grass-dk) 8px 12px, var(--dirt) 12px); }
+      footer::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; background: var(--strip); }
       footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 0 0 14px; }
       footer a, footer .link-btn { color: var(--paper); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
       footer .fine { font-size: 14px; color: #cfc9dc; margin: 8px auto; max-width: 36ch; }
@@ -354,10 +394,10 @@
       /* ---------- Toast ---------- */
       .toast {
         position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 60; width: calc(100% - 24px); max-width: 440px;
-        transform: translate(-50%, -140%); transition: transform 260ms cubic-bezier(.2,.9,.2,1);
+        transform: translate(-50%, calc(-100% - 40px)); transition: transform 260ms cubic-bezier(.2,.9,.2,1);
         background: var(--ink); color: var(--paper); padding: 12px 14px; font-weight: 700; font-size: 16px; line-height: 1.35;
         display: flex; gap: 12px; align-items: center;
-        box-shadow: 0 0 0 3px var(--mu), 0 6px 0 3px var(--mu-dk);
+        box-shadow: 0 0 0 3px var(--accent), 0 6px 0 3px var(--accent-dk);
       }
       .toast.show { transform: translate(-50%, 0); }
 
@@ -369,9 +409,9 @@
 
       /* ---------- Ticket ---------- */
       .t-page { padding: 8px 16px 40px; text-align: center; }
-      .t-page h1 { font-size: 24px; margin: 10px 0 6px; text-shadow: 3px 3px 0 #fff; }
-      .t-page .t-sub { margin: 0 auto 4px; font-weight: 700; max-width: 30ch; }
-      .t-page .t-sub2 { margin: 0 auto 18px; max-width: 30ch; }
+      .page-h { font-size: 24px; margin: 10px 0 6px; color: var(--title); text-shadow: 3px 3px 0 var(--title-shadow); }
+      .t-page .t-sub { margin: 0 auto 4px; font-weight: 700; max-width: 30ch; color: var(--on-bg); }
+      .t-page .t-sub2 { margin: 0 auto 18px; max-width: 30ch; color: var(--on-bg); }
       .ticket-stage { position: relative; width: min(100%, 340px); margin: 0 auto; }
       .ticket-fx { position: relative; filter: drop-shadow(4px 0 0 var(--ink)) drop-shadow(-4px 0 0 var(--ink)) drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 -4px 0 var(--ink)) drop-shadow(0 10px 0 rgba(27,26,36,0.35)); }
       .ticket {
@@ -393,8 +433,8 @@
       .t-ink { flex: none; background: var(--ink); color: var(--paper); text-align: center; padding: 12px 14px 16px; }
       .t-ink .et { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: 0.02em; line-height: 1; }
       .t-ink .en { font-size: 14px; margin-top: 4px; color: #d8d2e6; }
-      .t-ink .pn { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; color: var(--mu); margin: 10px 0 10px; white-space: nowrap; }
-      .t-ink .pn small { font-size: 16px; color: var(--mu-lt); }
+      .t-ink .pn { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; color: var(--accent-lt); margin: 10px 0 10px; white-space: nowrap; }
+      .t-ink .pn small { font-size: 16px; color: #e3ccff; }
       .ribbon { display: inline-flex; align-items: center; gap: 8px; background: var(--ink-2); color: var(--gold); padding: 4px 12px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 16px; box-shadow: 0 0 0 2px var(--gold-dk); white-space: nowrap; }
       .ribbon .rupee { --s: 2; margin-right: 2px; }
       .btn.long { font-size: 16px; }
@@ -413,7 +453,7 @@
       .code-l { font-size: 13px; color: #5b556b; margin-bottom: 4px; font-weight: 700; }
       .stamp {
         position: absolute; right: 12px; top: 6px; transform: rotate(-12deg) scale(1);
-        font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--mu-dk); border: 4px solid var(--mu-dk); padding: 2px 8px; background: rgba(255,246,224,0.6);
+        font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--accent-dk); border: 4px solid var(--accent-dk); padding: 2px 8px; background: rgba(255,246,224,0.6);
         letter-spacing: 0.06em; opacity: 0;
       }
       .ticket.stamped .stamp { opacity: 1; animation: slam 120ms steps(4) both; }
@@ -434,32 +474,49 @@
       @keyframes fadeup { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
       .t-actions .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .hint { font-size: 15px; margin: 0; padding: 10px 12px; background: rgba(255,246,224,0.9); box-shadow: 0 0 0 2px var(--ink); text-align: left; }
-      .note { font-size: 15px; font-weight: 700; margin: 0; }
+      .note { font-size: 15px; font-weight: 700; margin: 0; color: var(--on-bg); }
       .ig-banner { display: none; align-items: flex-start; gap: 10px; text-align: left; margin: 0 auto 16px; width: min(100%, 340px); background: var(--gold-lt); padding: 10px 12px; font-size: 15px; box-shadow: 0 0 0 3px var(--ink); }
       .ig-banner.on { display: flex; }
       .ig-banner button { margin-left: auto; width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; flex: none; display: grid; place-items: center; }
-      .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; margin: 0 0 6px 0; }
+      .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; margin: 0 0 6px 0; color: var(--on-bg); }
 
       /* ---------- Success sequence ---------- */
-      .seq { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(27,26,36,0.55); cursor: pointer; }
+      .seq { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(8,6,15,0.7); cursor: pointer; }
       .seq.on { display: grid; }
-      .grid3 { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 6px; padding: 12px; background: #7a7488; box-shadow: 0 0 0 4px var(--ink), 0 10px 0 4px var(--ink); }
-      .grid3 .s { background: #4a455a; box-shadow: inset 3px 3px 0 0 #2b2740, inset -3px -3px 0 0 #8e88a0; display: grid; place-items: center; overflow: hidden; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 6px; padding: 12px; background: #3a2c5c; box-shadow: 0 0 0 4px var(--ink), 0 10px 0 4px var(--ink); }
+      .grid3 .s { background: #1a1230; box-shadow: inset 3px 3px 0 0 #0c0716, inset -3px -3px 0 0 #5b3a8c; display: grid; place-items: center; overflow: hidden; }
       .grid3 .s img { transform: translateY(-120px); opacity: 0; }
       .grid3 .s img.drop { animation: drop 260ms cubic-bezier(.3,1.6,.5,1) forwards; }
       @keyframes drop { 0% { transform: translateY(-120px); opacity: 0; } 70% { opacity: 1; } 100% { transform: none; opacity: 1; } }
-      .flash { position: fixed; inset: 0; background: #fff; z-index: 55; opacity: 0; pointer-events: none; }
+      .flash { position: fixed; inset: 0; background: #f4f1c6; z-index: 55; opacity: 0; pointer-events: none; }
       .flash.on { opacity: 1; }
       .seq-label { position: absolute; bottom: 14%; left: 0; right: 0; text-align: center; color: var(--paper); font-family: var(--display); font-weight: 700; font-size: 16px; text-shadow: 2px 2px 0 var(--ink); }
       canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 56; pointer-events: none; }
       .shake { animation: scr 160ms steps(4) 1; }
       @keyframes scr { 0% { transform: translate(2px, 0); } 25% { transform: translate(-2px, 2px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(-2px, 0); } 100% { transform: none; } }
+      /* Overworld -> Nether: a portal swirl closes over the screen, then opens on the new page. */
+      .wipe { position: fixed; inset: 0; z-index: 58; pointer-events: none; visibility: hidden;
+        background: url("assets/sprites/portal@1x.png") 0 0 / 64px 64px repeat, var(--portal); image-rendering: pixelated;
+        clip-path: inset(50% 50% 50% 50%); }
+      .wipe.in { visibility: visible; pointer-events: auto; animation: wipein 280ms steps(7) forwards, swirl 1s steps(16) infinite; }
+      .wipe.out { visibility: visible; animation: wipeout 280ms steps(7) forwards, swirl 1s steps(16) infinite; }
+      @keyframes wipein { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0 0 0 0); } }
+      @keyframes wipeout { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(50% 0 50% 0); } }
       .form-out { transition: transform 150ms steps(3), opacity 150ms steps(3); transform: scale(0.96); opacity: 0.4; }
+
+      /* ---------- Details (Nether) view ---------- */
+      .details { padding: 8px 0 8px; }
+      .details .back { margin-left: 16px; }
+      .details .page-h { margin: 6px 16px 6px; }
+      .remind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 16px 18px; color: var(--on-bg); font-weight: 700; font-size: 16px; }
+      .remind .amt { display: inline-flex; align-items: baseline; font-family: var(--display); font-size: 24px; color: var(--gold); text-shadow: 2px 2px 0 var(--ink); }
+      .remind .amt .rupee { --s: 3; }
+      .remind .left b { font-family: var(--display); font-size: 16px; color: var(--gold-lt); }
 
       /* ---------- Find view ---------- */
       .find { padding: 8px 0 40px; }
       .find .card { margin-top: 12px; }
-      .find h1 { font-size: 24px; margin: 6px 16px 14px; text-shadow: 3px 3px 0 #fff; }
+      .find .page-h { margin: 6px 16px 14px; }
       .find .back { margin-left: 16px; }
 
       /* ---------- Demo switcher (not part of the site) ---------- */
@@ -469,7 +526,7 @@
       .demo.open .panel { display: flex; }
       .demo .panel h3 { margin: 6px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
       .demo .panel button.s { text-align: left; padding: 8px 10px; background: #f3f3f7; border: 2px solid transparent; cursor: pointer; min-height: 40px; }
-      .demo .panel button.s[aria-pressed="true"] { border-color: #ff5fa2; background: #ffe4f0; font-weight: 700; }
+      .demo .panel button.s[aria-pressed="true"] { border-color: #8a3ee0; background: #efe4ff; font-weight: 700; }
       .demo .panel p { margin: 4px 0; font-size: 12.5px; color: #444; line-height: 1.4; }
       .demo .panel label { display: flex; gap: 8px; align-items: center; font-size: 13px; min-height: 36px; }
       @media (min-width: 1000px) {
@@ -490,11 +547,12 @@
       @media (prefers-contrast: more) {
         .world::before { display: none; }
         :focus-visible { outline-width: 5px; }
-        .slot, .seg span { box-shadow: 0 0 0 4px var(--ink); }
+        .slot { box-shadow: 0 0 0 4px var(--ink); }
       }
       @media (max-width: 359px) {
         .prize-badge { padding-right: 10px; gap: 6px; }
         .h1 { font-size: 24px; }
+        .hero .btn { font-size: 16px; }
         .prize-badge .amount { font-size: 24px; }
         .prize-badge .amount .rupee { --s: 3; }
         .form-card h2 { font-size: 16px; }
@@ -503,7 +561,7 @@
       }
     </style>
   </head>
-  <body data-state="open" class="first">
+  <body data-state="open" data-dim="overworld" class="first">
     <div class="world" aria-hidden="true"></div>
     <div class="sr" aria-live="polite" id="live"></div>
 
@@ -596,10 +654,19 @@
             </div>
           </section>
 
-          <section class="section" id="form-section" data-only="open almost_full reg">
-            <form class="card px-box form-card" id="form" novalidate autocomplete="on">
-              <h2 class="h-display">Create your player</h2>
 
+        </main>
+      </div>
+
+      <!-- ================= DETAILS (Nether) ================= -->
+      <div class="view" id="view-form">
+        <div class="topbar"><img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" /></div>
+        <main class="details">
+          <button class="link-btn back" type="button" data-go="landing">← Back</button>
+          <h1 class="h-display page-h">Create your player</h1>
+          <p class="remind"><span class="amt"><span class="rupee" aria-hidden="true"></span><span aria-label="10,000 rupees">10,000</span></span><span>cash prize</span><span class="left" id="remind-left"><b>13</b> spots left</span></p>
+          <section id="form-section">
+            <form class="card px-box form-card" id="form" novalidate autocomplete="on">
               <div class="field" id="f-name">
                 <label for="name">Your name</label>
                 <input class="slot" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="name-m" />
@@ -627,17 +694,14 @@
               </div>
 
               <div class="field" id="f-mc">
-                <span class="lbl" id="mc-l">Minecraft username <span class="opt">(optional)</span></span>
-                <div class="seg" role="radiogroup" aria-labelledby="mc-l">
-                  <label><input type="radio" name="ed" value="Java" checked /><span>Java</span></label>
-                  <label><input type="radio" name="ed" value="Bedrock" /><span>Bedrock</span></label>
-                </div>
-                <input class="slot" id="mc" name="mc" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-labelledby="mc-l" aria-describedby="mc-m" />
+                <label for="mc">Minecraft Java username <span class="opt">(optional)</span></label>
+                <input class="slot" id="mc" name="mc" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="mc-m" />
+                <img class="px tickmark" src="assets/sprites/tick@1x.png" width="16" height="16" alt="" />
                 <p class="msg" id="mc-m" aria-live="polite"></p>
               </div>
 
               <div class="terms-row" id="f-terms">
-                <span class="cb"><input type="checkbox" id="terms" aria-describedby="terms-m" /><i aria-hidden="true"></i></span>
+                <label class="cb" for="terms"><input type="checkbox" id="terms" aria-describedby="terms-m" /><i aria-hidden="true"></i></label>
                 <div class="t">
                   <label for="terms" style="display:inline;font-weight:400;margin:0">I've read and agree to the</label>
                   <button type="button" class="link-btn" id="open-terms" style="min-height:44px;padding:0 0 0 4px">Terms &amp; Conditions</button>
@@ -654,20 +718,6 @@
               </div>
             </form>
           </section>
-
-          <footer>
-            <div class="links">
-              <a href="#" onclick="return false">Instagram @mucraft.official</a>
-              <button class="link-btn" type="button" data-go="find">Lost your ticket?</button>
-            </div>
-            <div class="links">
-              <button class="link-btn" type="button" id="foot-terms">Terms</button>
-              <button class="link-btn" type="button" id="foot-priv">Privacy</button>
-            </div>
-            <p class="fine">Questions? Contact @mucraft.official on Instagram.</p>
-            <p class="fine">Photos: placeholder backgrounds, to be replaced with credited Unsplash photos.</p>
-            <p class="disc">NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-          </footer>
         </main>
       </div>
 
@@ -676,7 +726,7 @@
         <div class="topbar"><img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" /></div>
         <div class="t-page">
           <button class="link-btn back" type="button" data-go="landing">← Back</button>
-          <h1 class="h-display" id="t-title">You're in, Alex!</h1>
+          <h1 class="h-display page-h" id="t-title">You're in, Alex!</h1>
           <p class="t-sub">Save this ticket. You'll show it at the entry.</p>
           <p class="t-sub2">You're one of 50 playing for ₹10,000.</p>
 
@@ -749,7 +799,7 @@
         <div class="topbar"><img class="px wm" src="assets/sprites/wordmark@1x.png" width="138" height="33" alt="MuCraft" /></div>
         <div class="find">
           <button class="link-btn back" type="button" data-go="landing">← Back</button>
-          <h1 class="h-display">Lost your ticket?</h1>
+          <h1 class="h-display page-h">Lost your ticket?</h1>
           <form class="card px-box" id="find-form" novalidate>
             <p style="margin-top:0">Enter the college email and WhatsApp number you registered with.</p>
             <div class="field"><label for="fe">College email</label><input class="slot" id="fe" type="email" inputmode="email" autocomplete="email" autocapitalize="off" /></div>
@@ -759,6 +809,18 @@
           </form>
         </div>
       </div>
+      <footer>
+        <div class="links">
+          <a href="#" onclick="return false">Instagram @mucraft.official</a>
+          <button class="link-btn" type="button" data-go="find">Lost your ticket?</button>
+        </div>
+        <div class="links">
+          <button class="link-btn" type="button" id="foot-terms">Terms</button>
+          <button class="link-btn" type="button" id="foot-priv">Privacy</button>
+        </div>
+        <p class="fine">Questions? Contact @mucraft.official on Instagram.</p>
+        <p class="disc">NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      </footer>
     </div>
 
     <!-- ================= TERMS SHEET ================= -->
@@ -789,6 +851,7 @@
     <div class="toast" id="toast" role="status"><img class="px" src="assets/sprites/icon-heart@1x.png" width="24" height="24" alt="" /><span id="toast-t"></span></div>
     <div class="seq" id="seq" aria-hidden="true"><div class="grid3" id="grid3"></div><div class="seq-label" id="seq-label">Crafting your ticket…</div></div>
     <div class="flash" id="flash"></div>
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
     <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
     <!-- ================= DEMO CONTROLS (not part of the site) ================= -->
@@ -803,7 +866,8 @@
         <button class="s" data-st="closed" aria-pressed="false">Registrations closed</button>
         <button class="s" data-st="already_in" aria-pressed="false">Already in (returning)</button>
         <h3>Other</h3>
-        <button class="s" id="d-ticket">Ticket page (sample)</button>
+        <button class="s" id="d-form">Details form (Nether)</button>
+        <button class="s" id="d-ticket">Ticket page (End)</button>
         <button class="s" id="d-seq">Replay success sequence</button>
         <button class="s" id="d-poll">Simulate poll: +1 claimed</button>
         <label><input type="checkbox" id="d-ig" checked /> Pretend Instagram in-app browser</label>
@@ -820,21 +884,35 @@
         const CAP = 50;
         let taken = 37;
         let state = "open";
-        const ticket = { name: "Alex Rao", num: 7, ign: "MuFan_07", ed: "Java", code: "MUC-7KQ2" };
+        const ticket = { name: "Alex Rao", num: 7, ign: "MuFan_07", code: "MUC-7KQ2" };
         const live = (t) => { $("#live").textContent = ""; setTimeout(() => ($("#live").textContent = t), 30); };
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
         /* ---------- views ---------- */
+        // One dimension per page: Overworld landing, Nether details form, End ticket.
+        const DIM = { landing: "overworld", form: "nether", ticket: "end", find: "end" };
         function show(view) {
           document.body.classList.remove("first");
+          document.body.dataset.dim = DIM[view] || "overworld";
+          $('meta[name="theme-color"]').content = { overworld: "#7EC8F2", nether: "#1F0707", end: "#08060F" }[document.body.dataset.dim];
           $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
           scrollTo({ top: 0, behavior: "instant" });
           if (view === "ticket") { renderTicket(); $("#ig-banner").classList.toggle("on", $("#d-ig").checked && !igDismissed); }
         }
+        // Portal swirl between pages (plain cut under reduced motion).
+        let wiping = false;
+        async function go(view) {
+          if (reduced || wiping) { if (!wiping) show(view); return; }
+          wiping = true;
+          const w = $("#wipe");
+          w.className = "wipe in"; await sleep(300);
+          show(view); w.className = "wipe out"; await sleep(300);
+          w.className = "wipe"; wiping = false;
+        }
         let igDismissed = false;
         document.addEventListener("click", (e) => {
           const g = e.target.closest("[data-go]");
-          if (g) { e.preventDefault(); const v = g.dataset.go; show(v); if (v === "ticket") { $("#t-actions").classList.remove("pre"); } }
+          if (g) { e.preventDefault(); const v = g.dataset.go; (v === "form" ? go : show)(v); if (v === "ticket") { $("#t-actions").classList.remove("pre"); } }
         });
         $("#ig-x").onclick = () => { igDismissed = true; $("#ig-banner").classList.remove("on"); };
 
@@ -851,8 +929,6 @@
           renderBar(true);
           setMu(night ? "sleepy" : "idle");
           $$(".demo [data-st]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.st === s)));
-          document.body.classList.remove("show-form");
-          document.body.classList.remove("reg-open");
           if (s === "already_in") { $("#mini-num").textContent = "PLAYER #" + String(ticket.num).padStart(2, "0"); $("#mini-name").textContent = ticket.name; }
           show("landing");
         }
@@ -867,6 +943,7 @@
           if (state === "almost_full") el.innerHTML = "Only <b>" + left + "</b> spots left!";
           else el.innerHTML = "<b>" + taken + " / " + CAP + "</b> spots claimed";
           bar.setAttribute("aria-label", taken + " of " + CAP + " spots claimed");
+          $("#remind-left").innerHTML = "<b>" + left + "</b> spot" + (left === 1 ? "" : "s") + " left";
         }
         function renderBar(animate) {
           const segs = [...bar.children];
@@ -944,12 +1021,9 @@
         tickCountdown(); setInterval(tickCountdown, 1000);
 
         /* ---------- CTA ---------- */
-        $("#cta").onclick = () => {
-          const sec = $("#form-section");
-          sec.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-          setTimeout(() => $("#name").focus({ preventScroll: true }), reduced ? 0 : 500);
-        };
-        $("#reg-other").onclick = () => { document.body.classList.add("show-form"); $("#form-section").scrollIntoView({ behavior: "smooth" }); };
+        const toForm = async () => { await go("form"); $("#name").focus({ preventScroll: true }); };
+        $("#cta").onclick = toForm;
+        $("#reg-other").onclick = toForm;
 
         /* ---------- validation ---------- */
         const FREE = /(^|\.)(gmail|googlemail|yahoo|outlook|hotmail|live|icloud|me|proton|protonmail|rediffmail|aol|zoho|yandex|gmx)\.[a-z.]+$/i;
@@ -974,9 +1048,8 @@
           mc(v) {
             v = v.trim();
             if (!v) return;
-            const java = $('input[name="ed"]:checked').value === "Java";
-            if (java && !/^[A-Za-z0-9_]{3,16}$/.test(v)) return "Java names are 3–16 letters, numbers or underscores.";
-            if (!java && !/^(?=.{3,16}$)[A-Za-z0-9]+( ?[A-Za-z0-9]+)*$/.test(v)) return "Bedrock names are 3–16 letters, numbers, single spaces.";
+            // Java-only event.
+            if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) return "Java usernames are 3–16 letters, numbers or underscores.";
           },
         };
         const ids = { name: ["name", "name-m", "f-name"], phone: ["phone-n", "phone-m", "f-phone"], email: ["email", "email-m", "f-email"], mc: ["mc", "mc-m", "f-mc"] };
@@ -1002,7 +1075,6 @@
           el.addEventListener("focus", () => setTimeout(() => el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }), 250));
         });
         $("#cc").addEventListener("change", () => touched.phone && check("phone", true));
-        $$('input[name="ed"]').forEach((r) => r.addEventListener("change", () => touched.mc && check("mc", true)));
         $("#terms").addEventListener("change", () => { $("#f-terms").classList.remove("err"); $("#terms-m").textContent = ""; });
 
         /* ---------- terms sheet ---------- */
@@ -1074,7 +1146,7 @@
           // success
           const name = $("#name").value.trim().replace(/\s+/g, " ");
           ticket.name = name; ticket.num = Math.min(CAP, taken + 1); ticket.code = rcode();
-          ticket.ign = $("#mc").value.trim(); ticket.ed = $('input[name="ed"]:checked').value;
+          ticket.ign = $("#mc").value.trim();
           claimLocal();
           success();
         });
@@ -1088,7 +1160,7 @@
           $("#tk-name").textContent = ticket.name;
           $("#tk-code").textContent = ticket.code;
           $("#tk-ign-row").style.display = ticket.ign ? "" : "none";
-          $("#tk-ign").textContent = ticket.ign; $("#tk-ed").textContent = ticket.ed.toUpperCase();
+          $("#tk-ign").textContent = ticket.ign;
           const first = ticket.name.split(" ")[0];
           $("#t-title").textContent = "You're in, " + first + "!";
           $("#ticket").setAttribute("aria-label", "MuCraft entry ticket for " + ticket.name + ", player number " + ticket.num + " of 50");
@@ -1104,7 +1176,8 @@
 
         /* ---------- success sequence (SPEC §9.4) ---------- */
         const grid = $("#grid3");
-        const blocks = ["grass-top", "dirt", "mu-ore", "planks", "stone", "mu-ore", "dirt", "grass-top", "planks"];
+        // An End-portal-style frame: obsidian and end stone around a Mu ore core.
+        const blocks = ["obsidian", "end-stone", "obsidian", "end-stone", "mu-ore", "end-stone", "obsidian", "end-stone", "obsidian"];
         let skip = false, running = false;
         function buildGrid() {
           grid.innerHTML = "";
@@ -1141,14 +1214,15 @@
           setTimeout(() => act.classList.remove("in"), 400);
           running = false;
         }
-        $("#d-seq").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 38, ign: "MuFan_07", ed: "Java", code: rcode() }); $("#demo").classList.remove("open"); show("landing"); setTimeout(success, 60); };
-        $("#d-ticket").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 7, ign: "MuFan_07", ed: "Java", code: "MUC-7KQ2" }); $("#demo").classList.remove("open"); show("ticket"); const t = $("#ticket"); t.classList.add("stamped"); $("#t-actions").classList.remove("pre"); };
+        $("#d-seq").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 38, ign: "MuFan_07", code: rcode() }); $("#demo").classList.remove("open"); show("landing"); setTimeout(success, 60); };
+        $("#d-form").onclick = () => { $("#demo").classList.remove("open"); if (!["open", "almost_full"].includes(state)) setState("open"); go("form"); };
+        $("#d-ticket").onclick = () => { Object.assign(ticket, { name: "Alex Rao", num: 7, ign: "MuFan_07", code: "MUC-7KQ2" }); $("#demo").classList.remove("open"); show("ticket"); const t = $("#ticket"); t.classList.add("stamped"); $("#t-actions").classList.remove("pre"); };
 
         /* ---------- confetti (pixel squares, gravity, 1.2s) ---------- */
         function confetti() {
           const cv = $("#confetti"), ctx = cv.getContext("2d");
           cv.width = innerWidth; cv.height = innerHeight; ctx.imageSmoothingEnabled = false;
-          const cols = ["#FF5FA2", "#FFC933", "#5DBB3F", "#7EC8F2", "#FFF6E0"];
+          const cols = ["#8A3EE0", "#C58BFF", "#F4F1C6", "#FFC933", "#E9DCFF"];
           const ps = Array.from({ length: 40 }, () => {
             const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 6 + Math.random() * 9;
             return { x: innerWidth / 2, y: innerHeight * 0.52, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 4 + Math.floor(Math.random() * 2) * 2, c: cols[Math.floor(Math.random() * 5)] };
@@ -1182,6 +1256,20 @@
         $$(".demo [data-st]").forEach((b) => (b.onclick = () => { setState(b.dataset.st); }));
         $("#d-ig").onchange = () => { $("#ig-banner").classList.toggle("on", $("#d-ig").checked && !igDismissed); };
 
+        // Starfield for the End (and the Overworld night): sprite-pixel stars on a 240px tile.
+        (function stars() {
+          const c = document.createElement("canvas"); c.width = c.height = 240;
+          const x = c.getContext("2d"); let seed = 7;
+          const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+          for (let i = 0; i < 22; i++) {
+            const px = Math.floor(r() * 58) * 4, py = Math.floor(r() * 58) * 4, big = r() < 0.3;
+            x.fillStyle = r() < 0.5 ? "#E9DCFF" : "#C58BFF";
+            x.fillRect(px, py, 4, 4);
+            if (big) { x.globalAlpha = 0.55; x.fillRect(px - 4, py, 12, 4); x.fillRect(px, py - 4, 4, 12); x.globalAlpha = 1; }
+          }
+          document.body.style.setProperty("--stars", "url(" + c.toDataURL() + ")");
+        })();
+
         // init
         renderBar(true); setState("open");
         (function fromHash() {
@@ -1189,6 +1277,7 @@
           if (["open", "almost_full", "full", "not_open", "closed", "already_in"].includes(k)) setState(k);
           else if (k === "ticket") { show("ticket"); $("#ticket").classList.add("stamped"); $("#t-actions").classList.remove("pre"); }
           else if (k === "find") show("find");
+          else if (k === "details") show("form");
           else if (k === "success") setTimeout(() => $("#d-seq").click(), 200);
         })();
         setTimeout(() => document.body.classList.remove("first"), 400);
