@@ -9,7 +9,8 @@ import postgres from "postgres";
 import { migrate } from "../src/db/migrate";
 
 async function main() {
-  const url = process.env.DATABASE_URL;
+  const url =
+    process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? Object.entries(process.env).find(([k, v]) => /_(DATABASE_URL|POSTGRES_URL)$/.test(k) && v)?.[1];
   if (!url) {
     console.log("db:migrate: DATABASE_URL not set, skipping");
     return;

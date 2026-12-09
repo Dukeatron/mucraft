@@ -7,10 +7,31 @@ declare global {
   var __mucraftSchema: Promise<void> | undefined;
 }
 
+/**
+ * The Postgres URL. Vercel's Neon integration may name it POSTGRES_URL, or add a
+ * custom prefix (e.g. STORAGE_DATABASE_URL), so accept those too.
+ */
+export function databaseUrl(): string | undefined {
+  const env = process.env;
+  if (env.DATABASE_URL) return env.DATABASE_URL;
+  if (env.POSTGRES_URL) return env.POSTGRES_URL;
+  const key = Object.keys(env)
+    .filter((k) => /_(DATABASE_URL|POSTGRES_URL)$/.test(k) && env[k])
+    .sort()[0];
+  return key ? env[key] : undefined;
+}
+
+/** Names (never values) of env vars that look like a database URL, for /api/health. */
+export function databaseEnvNames(): string[] {
+  return Object.keys(process.env)
+    .filter((k) => /(DATABASE|POSTGRES|PG|NEON)/.test(k))
+    .sort();
+}
+
 /** Lazily-created pool (one per serverless instance; reused across hot reloads in dev). */
 export function getSql(): Sql {
   if (!globalThis.__mucraftSql) {
-    const url = process.env.DATABASE_URL;
+    const url = databaseUrl();
     if (!url) throw new Error("DATABASE_URL is not set");
     const local = /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url);
     globalThis.__mucraftSql = postgres(url, {
@@ -47,7 +68,7 @@ export async function db(): Promise<Sql> {
 }
 
 export function hasDatabase() {
-  return !!process.env.DATABASE_URL;
+  return !!databaseUrl();
 }
 
 /** Postgres/driver error → short, secret-free code for logs and /api/health. */

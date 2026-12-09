@@ -1,4 +1,4 @@
-import { db, dbErrorCode, hasDatabase } from "@/lib/server/db";
+import { databaseEnvNames, db, dbErrorCode, hasDatabase } from "@/lib/server/db";
 import { json } from "@/lib/server/request";
 import { turnstileEnabled } from "@/lib/server/turnstile";
 
@@ -28,5 +28,13 @@ export async function GET() {
     }
   }
   const registrationWorks = database === "ok" && (env.TURNSTILE || process.env.ALLOW_NO_TURNSTILE === "1" || process.env.NODE_ENV !== "production");
-  return json({ ok: registrationWorks && env.SESSION_SECRET && env.ADMIN_PASSWORD, registrationWorks, database, env }, registrationWorks ? 200 : 503);
+  const deployment = {
+    vercelEnv: process.env.VERCEL_ENV ?? null, // "production" | "preview" | "development"
+    commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+    databaseEnvNames: databaseEnvNames(),
+  };
+  return json(
+    { ok: registrationWorks && env.SESSION_SECRET && env.ADMIN_PASSWORD, registrationWorks, database, env, deployment },
+    registrationWorks ? 200 : 503,
+  );
 }
