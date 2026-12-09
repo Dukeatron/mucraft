@@ -22,7 +22,8 @@ export async function GET() {
     try {
       const sql = await db();
       await sql`select hit_rate_limit('health', 1000000, 60)`;
-      database = "ok";
+      const [f] = await sql<{ ok: boolean }[]>`select to_regprocedure('register_player(text,text,text,text,text,text,text,text,text)') is not null as ok`;
+      database = f.ok ? "ok" : "error: register_player missing";
     } catch (e) {
       database = `error: ${dbErrorCode(e)}`;
     }

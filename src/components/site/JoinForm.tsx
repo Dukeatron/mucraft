@@ -169,7 +169,7 @@ export function JoinForm({ allowedDomains }: { allowedDomains: string[] }) {
     }
     if (data.code === "BOT") return setFormError("Couldn't verify you're human. Try again.");
     if (res.status === 429) return setFormError("Too many tries. Wait a minute and respawn.");
-    setFormError("Something broke on our side. Your spot wasn't taken. Try again.");
+    setFormError(`Something broke on our side. Your spot wasn't taken. Try again. (ref ${res.status}${data.code ? ` ${data.code}` : ""})`);
   }
 
   const field = (k: Field) => ({
